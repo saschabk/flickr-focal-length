@@ -272,6 +272,10 @@ src = FX["f35_by_source"]
 RV = load("review_tests.json")
 OV = load("focal_dino_overfitting.json")
 SC = load("focal_step_comparison.json")             # 18_compare_steps.py
+LA = load("label_agreement.json")                   # 20_label_agreement.py: blind second pass over 100 hand labels
+la_changed = sum(c["n"] for c in LA["changed"])
+la_mix = sum(c["n"] for c in LA["changed"] if "mix" in (c["first"], c["second"]))
+la_mp = sum(c["n"] for c in LA["changed"] if {c["first"], c["second"]} == {"mix", "portrait"})
 GT = {g["group"]: g for g in SC["test"]["groups"]}  # 224 px against 392 px, test photos
 GV = {g["group"]: g for g in SC["val"]["groups"]}   # the same on validation photos
 TO, TL = SC["type_only"], SC["type_by_lens"]
@@ -584,8 +588,8 @@ B(["<b>CLIP zero-shot with 'framing' prompts</b> ('a close-up headshot', 'a wide
    "the free option below proved accurate enough.",
    f"<b>My hand labels</b>: {gd['usable']:,} usable photos ({gd['by_class']['landscape']} landscape, {gd['by_class']['portrait']} portrait, "
    f"{gd['by_class']['other']} other, {gd['by_class']['mix']} mix) from {gd['photographers']} photographers, in about {gd['minutes_excluding_breaks']:.0f} "
-   "minutes with the labeling app, which hides camera data and CLIP's guess so the labels stay independent. No photo was labeled twice, so "
-   "how consistent the labels are with themselves is unknown.",
+   "minutes with the labeling app, which hides camera data and CLIP's guess so the labels stay independent. Labeling "
+   f"{LA['compared']} of them again a week later gave the same type {LA['agreement']:.0%} of the time (3.5).",
    "<b>A teacher trained on my labels</b>: the average of a logistic regression and a support-vector classifier on frozen CLIP and DINOv2 image "
    f"features, trained on {gd['teacher_train']['n']} of my labels and scored on the other {gd['held_out']['n']} (different photographers). "
    "Chosen: it relabels all photos for free and matches my definitions."])
@@ -639,7 +643,18 @@ for k in BK:
     if k in ab:
         rows.append([k.capitalize(), ab[k]["n"], pct(ab[k]["model_accuracy_weighted"]), pct(ab[k]["clip_agrees_with_gold_weighted"])])
 tbl(rows, [2, 1.2, 1.6, 1.6])
-caveat(f"The labels come from one person, once, and no photo was labeled twice, so nobody knows how often I would agree with myself. Only {gd['held_out']['n']} photos do "
+
+H("3.5 How consistent are my labels?", 1)
+lci, kci = LA["ci95"]["agreement"], LA["ci95"]["kappa"]
+P(f"About a week after labeling (median {LA['median_days_between_passes']:.0f} days), I labeled {LA['compared']} of the same photos again: "
+  f"{LA['by_first_label']['portrait']} per first label, in random order, in a mode of the labeling app that hides the earlier label. "
+  f"{LA['agreement']:.0%} got the same type twice (95% CI {lci[0]:.0%} to {lci[1]:.0%}; {LA['weighted_agreement']:.0%} when weighted to how common "
+  f"each type is), and Cohen's kappa, which discounts the agreement expected by chance, is {LA['kappa']:.2f} ({kci[0]:.2f} to {kci[1]:.2f}). "
+  f"{la_mix} of the {la_changed} changes involved mix, {la_mp} of them between mix and portrait: deciding whether the place is part of the "
+  f"subject is the hardest call. My own image model agrees with my first labels {tm_['weighted_accuracy']:.0%} of the time on held-out photos, "
+  "not far below how often I agree with myself.")
+caveat(f"The labels come from one person. The second pass may be flattered by memory of the photos, and nobody else labeled them, so how "
+       f"well the type definitions carry over to another labeler is unknown. Only {gd['held_out']['n']} photos do "
        "the scoring: groups of a few dozen swing by 10 points by chance, so single rows of the table above should not be compared with each other. The types also differ in how often "
        "they are shot long, which is part of any lens gap.")
 story.append(CondPageBreak(115 * mm))
@@ -821,7 +836,7 @@ B(["<b>Group comparisons.</b> Earlier editions named a few groups in which the 3
    "<b>'The model still partly assumes landscapes are wide.'</b> That came from 186 test photos. On validation photos the same comparison shows almost no gap, so it is now stated as uncertain (5.4).",
    "<b>CLIP's lens bias</b> (3.4) and <b>the type-only result</b> (chapter 2) now carry intervals; before, they were stated without one.",
    "<b>Numbers.</b> Portraits under 35 mm were right 72.5% of the time at 224 px (the last edition said 72%)."])
-caveat("A review finds what it looks for. The remaining known gaps are in 7.2, and some can only be closed with new data (re-labeled photos, or camera-written focal lengths through the Flickr API).")
+caveat("A review finds what it looks for. The remaining known gaps are in 7.2, and some can only be closed with new data (labels from a second person, or camera-written focal lengths through the Flickr API).")
 story.append(CondPageBreak(115 * mm))
 
 # ================================================================== 7. MEANING, LIMITS, NEXT
@@ -839,8 +854,9 @@ H("7.2 Limitations", 1)
 B(["<b>No lens model</b> in the data, so primes and zooms cannot be separated (1.5).",
    "<b>Undetected crops and digital zoom</b> make some focal labels wrong, and non-Apple phones' main cameras are assumed to be 26 mm. The 35mm "
    f"conversion has only been checked on {ex['n']} photos.",
-   "<b>Hand labels come from one person, once.</b> Their consistency is unmeasured, and every label was drawn from the type-balanced queue, so "
-   "population-weighted accuracy relies on reweighting.",
+   f"<b>Hand labels come from one person.</b> Labeling {LA['compared']} again blind a week later gave the same type {LA['agreement']:.0%} of the "
+   f"time (kappa {LA['kappa']:.2f}), most changes involving mix (3.5); another person might draw the lines differently. Every label was drawn "
+   "from the type-balanced queue, so population-weighted accuracy relies on reweighting.",
    "<b>The test photos were scored for each model version</b>, not once. The final model was chosen on validation photos, which limits but does not "
    "remove optimism.",
    "<b>Some photos cannot reveal their focal length</b> (flat or featureless subjects); the model can only flag them.",
@@ -852,7 +868,8 @@ B(["<b>No lens model</b> in the data, so primes and zooms cannot be separated (1
    "<b>Image licenses</b>: some photos are non-commercial or no-derivatives; use them for personal research only "
    "and do not redistribute them."])
 H("7.3 Next steps", 1)
-B(["<b>Re-label about 100 photos</b> I already labeled, to measure how consistent the labels are, and label a few hundred from the random queue.",
+B(["<b>Ask a second person to label</b> a few hundred of the same photos, to test whether the type definitions hold for someone else, "
+   "and label a few hundred from the random queue.",
    "<b>Run the GeoCalib benchmark</b> once it is installed, to compare against a published geometry-based method.",
    "<b>Validate the 35mm conversion</b> with a free Flickr API key (scripts/08_validate_f35.py) and drop "
    "photos whose camera data is contradicted.",
@@ -897,7 +914,8 @@ tbl([["Step", "Script", "What it does"],
      ["1", "01_prepare_metadata.py", "Parse focal lengths, resolve crop factors, compute 35mm-equivalent, split by person, add year"],
      ["2", "02_download_images.py", "Download a seeded random sample of images through Flickr's oEmbed endpoint (resumable)"],
      ["3", "03_pseudo_label.py", "CLIP zero-shot image-type labels (the starting point)"],
-     ["4", "04_label_tool.py", "Desktop app for hand-labeling image types"],
+     ["4", "04_label_tool.py", "Desktop app for hand-labeling image types (--relabel: a blind second pass)"],
+     ["20", "20_label_agreement.py", "Compare the blind second pass with the first labels (3.5)"],
      ["11", "11_train_teacher.py", "Teacher classifier trained on my hand labels; relabels every image"],
      ["5", "05_train.py", "Train the type model and the focal models (one-number or range output)"],
      ["13", "13_calibrate_focal.py", "Calibrate the focal model's 80% ranges and confidence levels on validation photos; write test predictions"],
@@ -908,7 +926,8 @@ tbl([["Step", "Script", "What it does"],
      ["7", "07_predict.py", "Run both final models on any photo"],
      ["15", "15_find_linked_accounts.py", "Find accounts that belong to the same person, so they cannot straddle the splits"],
      ["8, 10", "08_validate_f35.py, 10_vlm_label.py", "Optional, not run: crop-factor validation via the Flickr API; vision-language-model labeling"],
-     ["16, 14", "16_collect_facts.py, report_charts.py, 14_build_report.py", "Collect the counts; build this report"]],
+     ["16, 14", "16_collect_facts.py, report_charts.py, 14_build_report.py", "Collect the counts; build this report"],
+     ["19", "19_build_summary.py", "Build the two-page summary"]],
     [0.7, 2.6, 5.1], font=7.6)
 story.append(CondPageBreak(115 * mm))
 

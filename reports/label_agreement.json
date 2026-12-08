@@ -1,0 +1,119 @@
+{
+  "photos_shown": 100,
+  "unsure_in_second_pass": 0,
+  "compared": 100,
+  "photographers": 83,
+  "by_first_label": {
+    "portrait": 25,
+    "landscape": 25,
+    "mix": 25,
+    "other": 25
+  },
+  "by_role": {
+    "teacher_train": 59,
+    "eval": 41
+  },
+  "median_days_between_passes": 7.1,
+  "population_shares_used": {
+    "other": 0.377,
+    "portrait": 0.282,
+    "landscape": 0.252,
+    "mix": 0.089
+  },
+  "agreement": 0.9,
+  "weighted_agreement": 0.9014,
+  "kappa": 0.8667,
+  "again_portrait": 0.92,
+  "again_landscape": 0.92,
+  "again_mix": 0.88,
+  "again_other": 0.88,
+  "ci95": {
+    "agreement": [
+      0.82,
+      0.9626
+    ],
+    "weighted_agreement": [
+      0.8292,
+      0.9632
+    ],
+    "kappa": [
+      0.7575,
+      0.9493
+    ],
+    "again_portrait": [
+      0.7931,
+      1.0
+    ],
+    "again_landscape": [
+      0.7778,
+      1.0
+    ],
+    "again_mix": [
+      0.7037,
+      1.0
+    ],
+    "again_other": [
+      0.7391,
+      1.0
+    ]
+  },
+  "first_by_second": {
+    "portrait": {
+      "portrait": 23,
+      "landscape": 0,
+      "mix": 2,
+      "other": 0
+    },
+    "landscape": {
+      "portrait": 0,
+      "landscape": 23,
+      "mix": 2,
+      "other": 0
+    },
+    "mix": {
+      "portrait": 3,
+      "landscape": 0,
+      "mix": 22,
+      "other": 0
+    },
+    "other": {
+      "portrait": 1,
+      "landscape": 1,
+      "mix": 1,
+      "other": 22
+    }
+  },
+  "changed": [
+    {
+      "first": "mix",
+      "second": "portrait",
+      "n": 3
+    },
+    {
+      "first": "landscape",
+      "second": "mix",
+      "n": 2
+    },
+    {
+      "first": "portrait",
+      "second": "mix",
+      "n": 2
+    },
+    {
+      "first": "other",
+      "second": "landscape",
+      "n": 1
+    },
+    {
+      "first": "other",
+      "second": "mix",
+      "n": 1
+    },
+    {
+      "first": "other",
+      "second": "portrait",
+      "n": 1
+    }
+  ],
+  "draws": 10000
+}

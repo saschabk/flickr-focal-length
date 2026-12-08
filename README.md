@@ -4,7 +4,7 @@
 
 Estimating a photo's focal length from its pixels, and testing whether the kind of photo (portrait, landscape, a mix of the two, or something else) predicts the lens, on 133,213 Flickr photos.
 
-**[Two-page summary (PDF)](reports/Flickr_Focal_Length_Summary.pdf)** · **[Full report (PDF, 28 pages)](reports/Flickr_Focal_Length_Report.pdf)** · [Method history](reports/method_decision.md) · [Exploratory analysis notebook](notebooks/eda_results.ipynb)
+**[Two-page summary (PDF)](reports/Flickr_Focal_Length_Summary.pdf)** · **[Full report (PDF, 29 pages)](reports/Flickr_Focal_Length_Report.pdf)** · [Method history](reports/method_decision.md) · [Exploratory analysis notebook](notebooks/eda_results.ipynb)
 
 ## Findings
 
@@ -22,6 +22,7 @@ Estimating a photo's focal length from its pixels, and testing whether the kind 
 | **73%** right focal range | 35% from the photo's type alone |
 | **81%** of the calibrated "80% ranges" contain the true focal length | 71% before calibration |
 | **85%** image-type accuracy on 505 held-out hand labels (population-weighted) | 59% for zero-shot CLIP |
+| **90%** of 100 hand labels repeated when I labeled the photos again, blind, a week later (Cohen's kappa 0.87) | the type model's 85% against my first labels |
 
 ## What I did
 
@@ -111,6 +112,7 @@ Newer copies of lensfun and the sensor database may resolve a few more cameras t
 | 2 | `python scripts/02_download_images.py --n 140000` | Fetch a seeded random sample via Flickr oEmbed (no API key). Includes unresolved phone shots (selfies etc.) so their exclusion can be counted. Resumable; logs licenses. |
 | 3 | `python scripts/03_pseudo_label.py` | Zero-shot CLIP (ViT-L/14) with **content-only prompts** labels each image (starting point only). → `data/labels/pseudo_labels.parquet` |
 | 4 | `python scripts/04_label_tool.py` (+ `--mode random`) | Desktop app: hand-label test-split images with keys 1–4. These **gold labels** define the types, train the teacher (70%) and score the type model (30%). |
+| 4, 20 | `python scripts/04_label_tool.py --relabel 100`, then `python scripts/20_label_agreement.py` | Blind second pass over 100 labeled photos (25 per type, earlier label hidden, saved to `data/labels/relabels.csv`), then agreement, kappa and per-type changes with person-bootstrap intervals (`reports/label_agreement.json`). |
 | 11 | `python scripts/11_train_teacher.py` | **Run after labeling.** Trains a "teacher" (average of logistic regression and RBF-SVM on frozen CLIP + DINOv2 features) on 70% of my hand labels, scores it on the held-out 30% (by person), and relabels all images. Re-run whenever you add hand labels. |
 | 15 | `python scripts/15_find_linked_accounts.py` | Finds accounts of the same person (same photo, same EXIF, two accounts). Needs the cached embeddings from step 11; then re-run step 1. |
 | 10 | `python scripts/10_vlm_label.py` (optional, not used) | Relabel with a vision-language model instead: `--backend local` (free, hours on the GPU) or `--backend claude` (Anthropic API, paid; `--dry-run` estimates cost). |
@@ -133,6 +135,8 @@ python scripts/01_prepare_metadata.py
 python scripts/02_download_images.py   (133,213 photos, downloaded in stages)
 python scripts/03_pseudo_label.py
 python scripts/04_label_tool.py   (by hand, 1,409 labels)
+python scripts/04_label_tool.py --relabel 100   (by hand, blind second pass)
+python scripts/20_label_agreement.py
 python scripts/11_train_teacher.py
 python scripts/15_find_linked_accounts.py   (then re-run steps 1 and 11)
 python scripts/05_train.py --task type --soft-labels --epochs 6 --gentle
@@ -179,7 +183,7 @@ Label by **subject and intent**. Ignore framing, crop, background blur and how w
 
 - **No lens model** in FlickrExif, so primes can't be separated from zooms. Read ranges and distributions, not single peaks.
 - **Crops that keep the native shape, and digital zoom, go undetected**, and non-Apple phones' 26mm is an assumption: all of this adds label noise.
-- **Hand labels are one person's, made once**; their self-consistency is unmeasured, and all came from the type-balanced queue, so population-weighted scores rely on reweighting.
+- **Hand labels are one person's.** Labeling 100 again blind a week later gave the same type 90% of the time (kappa 0.87), most changes involving mix; nobody else labeled them, and all came from the type-balanced queue, so population-weighted scores rely on reweighting.
 - **Capture years come from camera clocks.** Photos dated before their camera existed are dropped from the year charts; other wrong dates cannot be detected. Read trends from about 2004.
 - **Population**: safe-for-work, Creative Commons Flickr photos lean towards enthusiasts; this is not "all photography".
 - **Pixels only reveal the 35mm-equivalent field of view**, never physical mm or sensor size. Phone photos mostly share one assumed label (26mm), which flatters phone scores.

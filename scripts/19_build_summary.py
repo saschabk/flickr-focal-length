@@ -38,6 +38,7 @@ G = TY["gold_scores"]
 m, cl = G["model"], G["clip_zero_shot"]
 gd, ex = FX["gold"], FX["embedded_exif_check"]
 TO, TL = ST["type_only"]["all"], ST["type_by_lens"]
+LA = L("label_agreement.json")  # 20_label_agreement.py: blind second pass over hand-labeled photos
 eda = {(r["camera_type"], r["type_label"]): r for r in csv.DictReader(open(R / "eda_type_summary.csv", encoding="utf-8"))}
 PT, LS = eda[("ilc", "portrait")], eda[("ilc", "landscape")]
 
@@ -163,7 +164,7 @@ story.append(Paragraph(
     "I trained a model to estimate the focal length a photo was taken at from its pixels alone, and tested whether the kind of "
     "photo (portrait, landscape, a mix of the two, or something else) predicts the lens. The data: "
     f"{FX['downloaded']:,} Creative Commons Flickr photos taken between 2000 and 2025.", S["lede"]))
-story.append(Paragraph(f"{link(REPO, 'Code and results on GitHub')}   ·   {link(REPORT_URL, 'Full report (PDF, 28 pages)')}", S["links"]))
+story.append(Paragraph(f"{link(REPO, 'Code and results on GitHub')}   ·   {link(REPORT_URL, 'Full report (PDF, 29 pages)')}", S["links"]))
 
 stats([
     (f"{C['median_error_pct']:.1f}%", "typical focal-length error (median)",
@@ -210,7 +211,7 @@ B([f"<b>Built the target.</b> Converted camera data for {FX['with_f35']:,} photo
    "model fixed before seeing its result; every subgroup claim retested on a second set of photographers."], numbered=True)
 figure("report_focal_progress.png",
        f"Typical focal-length error of each model version on the same test photos, from {CONST:.1f}% for a constant guess "
-       f"to {C['median_error_pct']:.1f}% for the final model.", width=FRAME_W * 0.86)
+       f"to {C['median_error_pct']:.1f}% for the final model.", width=FRAME_W * 0.8)
 
 H("What went wrong, and what I changed")
 B([f"<b>The automatic labeler was biased by the lens.</b> Zero-shot CLIP was right on {TL['clip']['wide']:.0%} of my "
@@ -227,7 +228,8 @@ H("Limitations")
 B([f"<b>The target is converted camera data.</b> Only {ex['n']} downloaded files still hold a 35mm value written by the "
    f"camera ({pc(ex['within_10pct'])} agree within 10%). A full check needs the Flickr API, and crops or digital zoom make "
    "some targets wrong.",
-   "<b>One person labeled the photo types, once,</b> so how consistent those labels are is not measured.",
+   f"<b>One person labeled the photo types.</b> A blind second pass of {LA['compared']} photos a week later agreed "
+   f"{pc(LA['agreement'])} of the time (kappa {LA['kappa']:.2f}); nobody else has labeled them.",
    "<b>Long lenses are the weak spot,</b> and there the 80% ranges hold the true value less often than promised.",
    "<b>The test photos were scored for every model version.</b> Choosing on validation photos limits, but does not remove, "
    "the optimism that brings."])
@@ -235,14 +237,15 @@ B([f"<b>The target is converted camera data.</b> Only {ex['n']} downloaded files
 H("Skills this project shows")
 table([["Area", "In this project"],
        ["Data work", "Turned incomplete camera data into a 35mm-equivalent target with lookup tables and rules; found and fixed a rule that silently mislabeled 3,633 photos"],
-       ["Labeling", "Wrote labeling rules that keep the answer out of the labels, measured the automatic labeler's bias, and replaced it"],
+       ["Labeling", "Wrote labeling rules that keep the answer out of the labels; measured the automatic labeler's bias and replaced it; "
+                    "measured my own consistency"],
        ["Modeling", "Fine-tuned a vision transformer with a distribution output; teacher–student labeling; temperature calibration"],
        ["Evaluation", "Grouped splits by person, bootstrap intervals, a decision rule fixed in advance, results retested on new photographers"],
-       ["Communication", "A 28-page report written as a story, with every claim's uncertainty stated and weak results kept in"]],
+       ["Communication", "A 29-page report written as a story, with every claim's uncertainty stated and weak results kept in"]],
       [1.25, 6])
 
 H("What I would do next")
-B(["<b>Re-label about 100 photos</b> to measure how consistent my type labels are.",
+B(["<b>Ask a second person to label</b> a few hundred photos, to test whether the type definitions hold for others.",
    "<b>Check the 35mm conversion</b> against camera-written values from the Flickr API (the script is written, not run yet).",
    "<b>Retrain on the photos whose licenses allow sharing,</b> so the model can be published with an online demo that returns "
    "the focal-length estimate and its 80% range."])

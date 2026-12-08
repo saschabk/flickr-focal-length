@@ -30,6 +30,7 @@ GOLD_LABELS = LABELS / "gold_labels.csv"       # your hand labels (label_tool)
 VLM_LABELS = LABELS / "vlm_labels.csv"         # vision-language-model labels (scripts/10_vlm_label.py)
 TEACHER_LABELS = LABELS / "teacher_labels.parquet"  # labels from a classifier trained on your gold labels (11)
 GOLD_SPLIT = LABELS / "gold_split.csv"         # which gold labels trained the teacher vs. are held out
+RELABELS = LABELS / "relabels.csv"             # blind second labels of some gold photos (label consistency, step 4 --relabel)
 EXIF_API = PROCESSED / "exif_api.csv"          # optional: camera-written 35mm focal via Flickr API (step 8)
 
 # Image-type classes. Add a class here AND give it prompts in labeling.py.

@@ -184,6 +184,8 @@
   "python scripts/02_download_images.py   (133,213 photos, downloaded in stages)",
   "python scripts/03_pseudo_label.py",
   "python scripts/04_label_tool.py   (by hand, 1,409 labels)",
+  "python scripts/04_label_tool.py --relabel 100   (by hand, blind second pass)",
+  "python scripts/20_label_agreement.py",
   "python scripts/11_train_teacher.py",
   "python scripts/15_find_linked_accounts.py   (then re-run steps 1 and 11)",
   "python scripts/05_train.py --task type --soft-labels --epochs 6 --gentle",
