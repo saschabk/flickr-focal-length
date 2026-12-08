@@ -1,5 +1,7 @@
 # Can a photo tell you what lens took it?
 
+[![tests](https://github.com/saschabk/flickr-focal-length/actions/workflows/tests.yml/badge.svg)](https://github.com/saschabk/flickr-focal-length/actions/workflows/tests.yml)
+
 Estimating a photo's focal length from its pixels, and testing whether the kind of photo (portrait, landscape, a mix of the two, or something else) predicts the lens, on 133,213 Flickr photos.
 
 **[Two-page summary (PDF)](reports/Flickr_Focal_Length_Summary.pdf)** · **[Full report (PDF, 28 pages)](reports/Flickr_Focal_Length_Report.pdf)** · [Method history](reports/method_decision.md) · [Exploratory analysis notebook](notebooks/eda_results.ipynb)
@@ -50,6 +52,7 @@ Python, PyTorch, timm (DINOv2, ConvNeXt), open_clip (CLIP ViT-L/14), scikit-lear
 | `reports/` | Report and two-page summary PDFs, figures, result files (JSON, CSV) and per-photo test and validation predictions |
 | `data/labels/` | My hand labels and the machine labels used for training |
 | `data/reference/` | Camera tables written for this project (corrections, overrides, phone cameras, release years) |
+| `tests/` | Unit tests (pytest), run on every push by GitHub Actions |
 
 Model weights and photos are not included (see Licenses).
 
@@ -80,6 +83,10 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip install -e .
 ```
+
+### Tests
+
+With the environment active, `python -m pytest` runs 57 tests in a few seconds, without photos, model weights or a GPU. They cover the crop-factor rules (with a regression test for the Coolpix bug), the six focal ranges and crop checks, the focal model's output distribution, the rule that type prompts never describe lens effects, and the hand-label split by photographer. GitHub Actions runs them on every push.
 
 ### Data (not included in this repository)
 
