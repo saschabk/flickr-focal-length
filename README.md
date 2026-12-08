@@ -2,7 +2,7 @@
 
 Estimating a photo's focal length from its pixels, and testing whether the kind of photo (portrait, landscape, a mix of the two, or something else) predicts the lens, on 133,213 Flickr photos.
 
-**[Read the full report (PDF, 28 pages)](reports/Flickr_Focal_Length_Report.pdf)** · [Method history](reports/method_decision.md) · [Exploratory analysis notebook](notebooks/eda_results.ipynb)
+**[Two-page summary (PDF)](reports/Flickr_Focal_Length_Summary.pdf)** · **[Full report (PDF, 28 pages)](reports/Flickr_Focal_Length_Report.pdf)** · [Method history](reports/method_decision.md) · [Exploratory analysis notebook](notebooks/eda_results.ipynb)
 
 ## Findings
 
@@ -47,7 +47,7 @@ Python, PyTorch, timm (DINOv2, ConvNeXt), open_clip (CLIP ViT-L/14), scikit-lear
 | `src/flickrfocal/` | Library code: crop factors, data loading, models, labeling, plots |
 | `scripts/` | The pipeline, numbered in the order it was built (see Pipeline) |
 | `notebooks/` | Exploratory data analysis with charts |
-| `reports/` | Report PDF, figures, result files (JSON, CSV) and per-photo test and validation predictions |
+| `reports/` | Report and two-page summary PDFs, figures, result files (JSON, CSV) and per-photo test and validation predictions |
 | `data/labels/` | My hand labels and the machine labels used for training |
 | `data/reference/` | Camera tables written for this project (corrections, overrides, phone cameras, release years) |
 
@@ -117,6 +117,7 @@ Newer copies of lensfun and the sensor database may resolve a few more cameras t
 | 7 | `python scripts/07_predict.py photo.jpg` | Type, mm estimate, 80% range, confidence, focal ranges and the "type-only" guess for comparison. |
 | 8 | `python scripts/08_validate_f35.py` (optional, not run) | With your own `FLICKR_API_KEY`, fetch camera-written 35mm focal lengths + lens model for ~2K photos and report the conversion error. |
 | 16, 14 | `python scripts/16_collect_facts.py`, `report_charts.py`, `14_build_report.py` | Builds the report PDF. Counts and scores are read from the result files. |
+| 19 | `python scripts/19_build_summary.py` | Builds the two-page summary PDF from the same result files. |
 
 Commands behind the current models:
 
@@ -139,6 +140,7 @@ python scripts/06_eda.py
 python scripts/16_collect_facts.py
 python scripts/report_charts.py
 python scripts/14_build_report.py
+python scripts/19_build_summary.py
 ```
 
 ## Labeling rules (CLIP prompts and my gold labels follow the same rules)

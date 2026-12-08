@@ -197,7 +197,8 @@
   "python scripts/06_eda.py",
   "python scripts/16_collect_facts.py",
   "python scripts/report_charts.py",
-  "python scripts/14_build_report.py"
+  "python scripts/14_build_report.py",
+  "python scripts/19_build_summary.py"
  ],
  "example_prediction": "photo1.jpg<br/>&nbsp;&nbsp;type: portrait 91%, other 5%, mix 3%, landscape 1%<br/>&nbsp;&nbsp;focal: ~188mm (35mm-equivalent), 80% range 128-249mm (moderately sure: photos like this are typically 14% off)<br/>&nbsp;&nbsp;ranges: Telephoto (135-299mm) 91%, Short tele 8%, Super-tele 1%<br/>The camera says 200mm, so the guess is about 6% short and inside the range.",
  "guide_examples": {
