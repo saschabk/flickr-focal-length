@@ -1,0 +1,168 @@
+{
+ "rows": 356459,
+ "accounts": 24337,
+ "people": 24292,
+ "with_focal": 308507,
+ "with_f35": 285649,
+ "f35_share": 0.9259,
+ "f35_by_source": {
+  "lensfun": 209080,
+  "phone_table": 36768,
+  "sensor_db": 33445,
+  "override": 3744,
+  "lensfun_fuzzy": 1311,
+  "correction": 1301
+ },
+ "f35_by_camera": {
+  "ilc": 159468,
+  "compact": 89411,
+  "phone": 36768,
+  "other": 2
+ },
+ "phone_rows_with_focal": 39403,
+ "unresolved_with_focal": 22858,
+ "unresolved_phone": 2635,
+ "unresolved_no_source": 20105,
+ "year_rows": 162900,
+ "year_per_year": 6516,
+ "linked_accounts": 58,
+ "linked_people": 13,
+ "impossible_dates": {
+  "total": 4092,
+  "ilc_2000": 1894,
+  "ilc_2000_of": 1994
+ },
+ "download_attempts": 140171,
+ "downloaded": 133213,
+ "download_fail_share": 0.0496,
+ "downloaded_with_f35": 132034,
+ "downloaded_by_source": {
+  "lensfun": 96775,
+  "phone_table": 17307,
+  "sensor_db": 15065,
+  "override": 1772,
+  "lensfun_fuzzy": 598,
+  "correction": 517
+ },
+ "splits_downloaded": {
+  "train": 105034,
+  "test": 13249,
+  "val": 13080,
+  "excluded": 1850
+ },
+ "dropped_by_aspect_filter": 22253,
+ "focal_n": {
+  "train": 86396,
+  "test": 10956,
+  "val": 10748,
+  "excluded": 1681
+ },
+ "focal_people": {
+  "excluded": 4,
+  "test": 1424,
+  "train": 11024,
+  "val": 1387
+ },
+ "focal_train_by_range": {
+  "ultra-wide": 3362,
+  "wide": 27903,
+  "standard": 25598,
+  "short tele": 16643,
+  "telephoto": 7560,
+  "super-tele": 5330
+ },
+ "focal_loss_weights_power_half": {
+  "ultra-wide": 1.66,
+  "wide": 0.58,
+  "standard": 0.6,
+  "short tele": 0.74,
+  "telephoto": 1.11,
+  "super-tele": 1.32
+ },
+ "focal_train_by_camera": {
+  "ilc": 0.563,
+  "compact": 0.303,
+  "phone": 0.134
+ },
+ "focal_train_median_mm": 42.0,
+ "type_source": {
+  "teacher": 131804,
+  "gold": 1409
+ },
+ "type_share_final": {
+  "other": 0.377,
+  "portrait": 0.282,
+  "landscape": 0.252,
+  "mix": 0.089
+ },
+ "type_share_clip": {
+  "other": 0.512,
+  "portrait": 0.289,
+  "landscape": 0.148,
+  "mix": 0.052
+ },
+ "type_train_usable": 94809,
+ "type_train_all": 105034,
+ "type_train_by_class": {
+  "other": 36599,
+  "portrait": 27771,
+  "landscape": 23783,
+  "mix": 6656
+ },
+ "gold": {
+  "made": 1414,
+  "usable": 1409,
+  "by_class": {
+   "landscape": 496,
+   "portrait": 391,
+   "other": 328,
+   "mix": 194
+  },
+  "photographers": 548,
+  "queue_modes": {
+   "stratified": 1414
+  },
+  "minutes_excluding_breaks": 43.3,
+  "median_seconds_per_label": 1.0,
+  "teacher_train": {
+   "n": 904,
+   "photographers": 392,
+   "by_class": {
+    "landscape": 298,
+    "portrait": 254,
+    "other": 236,
+    "mix": 116
+   }
+  },
+  "held_out": {
+   "n": 505,
+   "photographers": 156,
+   "by_class": {
+    "landscape": 198,
+    "portrait": 137,
+    "other": 92,
+    "mix": 78
+   }
+  }
+ },
+ "embedded_exif_check": {
+  "n": 69,
+  "median_error": 0.0,
+  "within_5pct": 0.754,
+  "within_10pct": 0.797,
+  "by_camera": {
+   "ilc": {
+    "n": 32,
+    "within_10pct": 0.906
+   },
+   "phone": {
+    "n": 30,
+    "within_10pct": 0.633
+   },
+   "compact": {
+    "n": 7,
+    "within_10pct": 1.0
+   }
+  }
+ }
+}

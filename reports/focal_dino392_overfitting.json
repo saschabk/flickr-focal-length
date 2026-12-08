@@ -1,0 +1,51 @@
+{
+ "model": "focal_dino392",
+ "train_sample": {
+  "n": 10000,
+  "people": 3955,
+  "median_error_pct": 5.2,
+  "median_error_pct_ci": [
+   5.0,
+   5.3
+  ],
+  "range_accuracy": 0.878,
+  "raw_80_range_coverage": 0.956,
+  "median_error_pct_by_true_range": {
+   "ultra-wide": 3.4,
+   "wide": 4.1,
+   "standard": 5.4,
+   "short tele": 7.2,
+   "telephoto": 6.5,
+   "super-tele": 5.0
+  },
+  "median_error_pct_by_camera": {
+   "ilc": 6.1,
+   "compact": 5.2,
+   "phone": 2.4
+  }
+ },
+ "validation": {
+  "n": 10748,
+  "people": 1387,
+  "median_error_pct": 12.2,
+  "median_error_pct_ci": [
+   10.8,
+   13.7
+  ],
+  "range_accuracy": 0.701,
+  "raw_80_range_coverage": 0.703,
+  "median_error_pct_by_true_range": {
+   "ultra-wide": 12.9,
+   "wide": 6.2,
+   "standard": 11.1,
+   "short tele": 21.8,
+   "telephoto": 30.8,
+   "super-tele": 38.1
+  },
+  "median_error_pct_by_camera": {
+   "ilc": 16.9,
+   "compact": 11.5,
+   "phone": 3.5
+  }
+ }
+}

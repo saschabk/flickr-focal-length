@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.egg-info/
+data/images/
+data/raw/flickrexif.parquet
+data/processed/
+models/
+
+# personal notes and guides (not for publishing)
+personal/
+archive/
+
+# downloaded third-party data (see README: Setup for where to get it)
+data/raw/
+
+# links Flickr accounts that belong to the same person: rebuilt locally by scripts/15, not published
+data/reference/linked_accounts.csv
+
+# run logs (machine-specific paths)
+*.log
+
+# editor / OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/

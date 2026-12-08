@@ -1,0 +1,58 @@
+{
+  "method": "average of logistic regression and RBF-SVM on unit-length CLIP + DINOv2 features",
+  "C_logistic": 0.3,
+  "C_svm": 1.0,
+  "cv_macro_f1": 0.862,
+  "n_teacher_train": 904,
+  "n_eval": 505,
+  "teacher_on_heldout": {
+    "n": 505,
+    "weighted_accuracy": 0.862,
+    "raw_accuracy": 0.867,
+    "macro_f1": 0.838,
+    "weighted_macro_f1": 0.839,
+    "weighted_recall": {
+      "portrait": 0.911,
+      "landscape": 0.906,
+      "mix": 0.614,
+      "other": 0.893
+    },
+    "weighted_precision": {
+      "portrait": 0.861,
+      "landscape": 0.917,
+      "mix": 0.8,
+      "other": 0.835
+    }
+  },
+  "clip_on_heldout": {
+    "n": 505,
+    "weighted_accuracy": 0.593,
+    "raw_accuracy": 0.673,
+    "macro_f1": 0.626,
+    "weighted_macro_f1": 0.542,
+    "weighted_recall": {
+      "portrait": 0.733,
+      "landscape": 0.461,
+      "mix": 0.189,
+      "other": 0.784
+    },
+    "weighted_precision": {
+      "portrait": 0.647,
+      "landscape": 0.926,
+      "mix": 0.467,
+      "other": 0.477
+    }
+  },
+  "teacher_label_shares_all_images": {
+    "portrait": 0.282,
+    "landscape": 0.252,
+    "mix": 0.089,
+    "other": 0.377
+  },
+  "clip_label_shares_all_images": {
+    "portrait": 0.289,
+    "landscape": 0.148,
+    "mix": 0.052,
+    "other": 0.512
+  }
+}

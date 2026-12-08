@@ -1,0 +1,13 @@
+brand,model_regex,main_eq_mm,note
+apple,^iphone( 3g| 3gs)?$,37,original/3G/3GS
+apple,^iphone 4$,29,
+apple,^iphone 4s$,33,
+apple,^iphone 5c?$,33,
+apple,^iphone 5s$,30,
+apple,^iphone (6|6 plus|6s|6s plus|se|se \(1st generation\))$,29,
+apple,^iphone (7|7 plus|8|8 plus|x|se \(2nd generation\)|se \(3rd generation\))$,28,
+apple,^iphone 1[4-7] pro( max)?$,24,48MP main camera generation
+apple,^iphone (xr|xs|xs max|1[1-7].*|air|16e)$,26,
+apple,^ipad,31,rough; iPad cameras vary
+apple,^ipod,31,rough
+*,.*,26,default for other smartphones (most main cameras are 24-28mm equivalent)

@@ -1,0 +1,16 @@
+# Install PyTorch with CUDA first (RTX 3080):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+# then:
+#   pip install -r requirements.txt
+pandas>=2.0
+pyarrow>=14
+numpy
+scikit-learn>=1.3
+matplotlib>=3.7
+pillow>=10
+requests>=2.31
+tqdm
+timm>=1.0
+open_clip_torch>=2.24
+tabulate  # pandas .to_markdown()
+ipykernel  # run notebooks/eda_results.ipynb in VS Code / Jupyter

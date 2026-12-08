@@ -1,0 +1,99 @@
+{
+  "task": "type",
+  "test_labels": "gold, held out from the teacher (your hand labels)",
+  "config": {
+    "task": "type",
+    "arch": "convnext_tiny.fb_in22k_ft_in1k",
+    "pretrained": true,
+    "classes": [
+      "portrait",
+      "landscape",
+      "mix",
+      "other"
+    ],
+    "img_size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "regression": false,
+    "f35_log2_mu": null,
+    "f35_log2_sd": null,
+    "exclude_phones": false,
+    "all_aspects": false,
+    "min_conf": 0.5,
+    "epochs": 6,
+    "lr": 0.0002,
+    "n_train": 94809,
+    "trained_at": "2026-12-02 13:56",
+    "head": "class",
+    "n_outputs": 4,
+    "bin_centers_log2": null,
+    "sigma": 0.15,
+    "rebalance": 0.5,
+    "soft_labels": false,
+    "drop_path": 0.0,
+    "ema": 0.0,
+    "llrd": 1.0,
+    "seed": 0,
+    "batch_size": 64,
+    "clip": 0.0,
+    "init_from": null
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6216,
+      "val_loss": 0.5707,
+      "n": 11798,
+      "accuracy": 0.9169,
+      "macro_f1": 0.8851
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5467,
+      "val_loss": 0.5615,
+      "n": 11798,
+      "accuracy": 0.9194,
+      "macro_f1": 0.8904
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.505,
+      "val_loss": 0.553,
+      "n": 11798,
+      "accuracy": 0.9244,
+      "macro_f1": 0.8968
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4657,
+      "val_loss": 0.5467,
+      "n": 11798,
+      "accuracy": 0.9352,
+      "macro_f1": 0.9096
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.4355,
+      "val_loss": 0.5548,
+      "n": 11798,
+      "accuracy": 0.937,
+      "macro_f1": 0.9118
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.4248,
+      "val_loss": 0.5572,
+      "n": 11798,
+      "accuracy": 0.935,
+      "macro_f1": 0.9085
+    }
+  ]
+}

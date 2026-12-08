@@ -1,0 +1,2456 @@
+{
+  "all_test_photos": {
+    "Constant: always the training median": {
+      "n": 10956,
+      "n_photographers": 1424,
+      "median_error_pct": 61.54,
+      "median_error_stops": 0.692,
+      "mean_error_stops": 0.906,
+      "median_error_pct_ci": [
+        61.5,
+        61.5
+      ],
+      "range_accuracy_ci": [
+        0.278,
+        0.33
+      ],
+      "within_10pct": 0.07,
+      "within_25pct": 0.273,
+      "within_50pct": 0.514,
+      "off_by_2x_or_more": 0.28,
+      "range_accuracy": 0.305,
+      "range_within_one": 0.828,
+      "n_by_true_range": {
+        "ultra-wide": 345,
+        "wide": 3615,
+        "standard": 3342,
+        "short tele": 2117,
+        "telephoto": 977,
+        "super-tele": 560
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 133.3,
+        "wide": 54.4,
+        "standard": 18.1,
+        "short tele": 109.5,
+        "telephoto": 364.0,
+        "super-tele": 928.6
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 133.3,
+        "wide": 54.4,
+        "standard": 0.0,
+        "short tele": -52.3,
+        "telephoto": -78.5,
+        "super-tele": -90.3
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 75.0,
+        "compact": 41.9,
+        "phone": 61.5
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.275,
+        "compact": 0.45,
+        "phone": 0.035
+      },
+      "median_error_pct_by_type": {
+        "portrait": 61.5,
+        "landscape": 53.3,
+        "mix": 58.5,
+        "other": 61.5
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1102,
+          "range_accuracy": 0.0,
+          "median_error_pct": 53.3,
+          "bias_pct": 53.3
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 831,
+          "range_accuracy": 0.0,
+          "median_error_pct": 102.6,
+          "bias_pct": -50.6
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 245,
+          "range_accuracy": 0.0,
+          "median_error_pct": 402.9,
+          "bias_pct": -80.1
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1082,
+          "range_accuracy": 0.0,
+          "median_error_pct": 61.5,
+          "bias_pct": 61.5
+        },
+        "non-landscape, 135mm+": {
+          "n": 1292,
+          "range_accuracy": 0.0,
+          "median_error_pct": 442.9,
+          "bias_pct": -81.6
+        }
+      }
+    },
+    "Type only: the median of the predicted type": {
+      "n": 10956,
+      "n_photographers": 1424,
+      "median_error_pct": 60.33,
+      "median_error_stops": 0.681,
+      "mean_error_stops": 0.893,
+      "median_error_pct_ci": [
+        52.6,
+        68.0
+      ],
+      "range_accuracy_ci": [
+        0.278,
+        0.33
+      ],
+      "within_10pct": 0.119,
+      "within_25pct": 0.215,
+      "within_50pct": 0.553,
+      "off_by_2x_or_more": 0.294,
+      "range_accuracy": 0.305,
+      "range_within_one": 0.828,
+      "n_by_true_range": {
+        "ultra-wide": 345,
+        "wide": 3615,
+        "standard": 3342,
+        "short tele": 2117,
+        "telephoto": 977,
+        "super-tele": 560
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 137.2,
+        "wide": 58.7,
+        "standard": 22.0,
+        "short tele": 102.8,
+        "telephoto": 300.0,
+        "super-tele": 823.8
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 137.2,
+        "wide": 58.7,
+        "standard": -0.8,
+        "short tele": -50.7,
+        "telephoto": -75.0,
+        "super-tele": -89.2
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 72.4,
+        "compact": 43.3,
+        "phone": 78.6
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.275,
+        "compact": 0.45,
+        "phone": 0.035
+      },
+      "median_error_pct_by_type": {
+        "portrait": 70.0,
+        "landscape": 37.3,
+        "mix": 37.9,
+        "other": 79.9
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1102,
+          "range_accuracy": 0.0,
+          "median_error_pct": 81.8,
+          "bias_pct": 81.8
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 831,
+          "range_accuracy": 0.0,
+          "median_error_pct": 70.8,
+          "bias_pct": -41.5
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 245,
+          "range_accuracy": 0.0,
+          "median_error_pct": 476.5,
+          "bias_pct": -82.7
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1082,
+          "range_accuracy": 0.0,
+          "median_error_pct": 37.3,
+          "bias_pct": 37.3
+        },
+        "non-landscape, 135mm+": {
+          "n": 1292,
+          "range_accuracy": 0.0,
+          "median_error_pct": 377.1,
+          "bias_pct": -79.0
+        }
+      }
+    },
+    "Original: ConvNeXt-T 224, one number": {
+      "n": 10956,
+      "n_photographers": 1424,
+      "median_error_pct": 22.69,
+      "median_error_stops": 0.295,
+      "mean_error_stops": 0.437,
+      "median_error_pct_ci": [
+        21.6,
+        24.2
+      ],
+      "range_accuracy_ci": [
+        0.569,
+        0.597
+      ],
+      "within_10pct": 0.286,
+      "within_25pct": 0.579,
+      "within_50pct": 0.825,
+      "off_by_2x_or_more": 0.103,
+      "range_accuracy": 0.583,
+      "range_within_one": 0.959,
+      "n_by_true_range": {
+        "ultra-wide": 345,
+        "wide": 3615,
+        "standard": 3342,
+        "short tele": 2117,
+        "telephoto": 977,
+        "super-tele": 560
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 28.3,
+        "wide": 11.8,
+        "standard": 22.9,
+        "short tele": 33.9,
+        "telephoto": 54.3,
+        "super-tele": 77.5
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 28.3,
+        "wide": 6.5,
+        "standard": -1.1,
+        "short tele": -13.6,
+        "telephoto": -32.3,
+        "super-tele": -43.3
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 28.2,
+        "compact": 22.7,
+        "phone": 8.7
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.563,
+        "compact": 0.541,
+        "phone": 0.769
+      },
+      "median_error_pct_by_type": {
+        "portrait": 24.9,
+        "landscape": 19.8,
+        "mix": 18.2,
+        "other": 25.5
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1102,
+          "range_accuracy": 0.623,
+          "median_error_pct": 14.9,
+          "bias_pct": 11.5
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 831,
+          "range_accuracy": 0.526,
+          "median_error_pct": 30.8,
+          "bias_pct": -12.4
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 245,
+          "range_accuracy": 0.265,
+          "median_error_pct": 81.0,
+          "bias_pct": -44.7
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1082,
+          "range_accuracy": 0.72,
+          "median_error_pct": 12.3,
+          "bias_pct": 5.6
+        },
+        "non-landscape, 135mm+": {
+          "n": 1292,
+          "range_accuracy": 0.432,
+          "median_error_pct": 60.4,
+          "bias_pct": -34.1
+        }
+      }
+    },
+    "Phase A: range output, ConvNeXt-T 224": {
+      "n": 10956,
+      "n_photographers": 1424,
+      "median_error_pct": 20.1,
+      "median_error_stops": 0.264,
+      "mean_error_stops": 0.416,
+      "median_error_pct_ci": [
+        18.4,
+        21.5
+      ],
+      "range_accuracy_ci": [
+        0.6,
+        0.628
+      ],
+      "within_10pct": 0.348,
+      "within_25pct": 0.606,
+      "within_50pct": 0.827,
+      "off_by_2x_or_more": 0.103,
+      "range_accuracy": 0.614,
+      "range_within_one": 0.959,
+      "n_by_true_range": {
+        "ultra-wide": 345,
+        "wide": 3615,
+        "standard": 3342,
+        "short tele": 2117,
+        "telephoto": 977,
+        "super-tele": 560
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 26.0,
+        "wide": 8.5,
+        "standard": 21.9,
+        "short tele": 28.6,
+        "telephoto": 52.2,
+        "super-tele": 71.8
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 25.7,
+        "wide": 3.7,
+        "standard": -0.4,
+        "short tele": -7.8,
+        "telephoto": -30.0,
+        "super-tele": -41.5
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 26.7,
+        "compact": 19.0,
+        "phone": 4.2
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.584,
+        "compact": 0.569,
+        "phone": 0.843
+      },
+      "median_error_pct_by_type": {
+        "portrait": 22.7,
+        "landscape": 16.2,
+        "mix": 15.1,
+        "other": 22.6
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1102,
+          "range_accuracy": 0.627,
+          "median_error_pct": 12.4,
+          "bias_pct": 8.1
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 831,
+          "range_accuracy": 0.602,
+          "median_error_pct": 25.8,
+          "bias_pct": -7.3
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 245,
+          "range_accuracy": 0.29,
+          "median_error_pct": 74.7,
+          "bias_pct": -42.7
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1082,
+          "range_accuracy": 0.741,
+          "median_error_pct": 8.4,
+          "bias_pct": 2.9
+        },
+        "non-landscape, 135mm+": {
+          "n": 1292,
+          "range_accuracy": 0.472,
+          "median_error_pct": 55.0,
+          "bias_pct": -32.1
+        }
+      },
+      "interval_80_coverage": 0.804,
+      "interval_80_coverage_raw": 0.549,
+      "interval_80_median_width_x": 2.26,
+      "interval_80_median_width_x_raw": 1.46,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.638,
+        "wide": 0.88,
+        "standard": 0.843,
+        "short tele": 0.778,
+        "telephoto": 0.643,
+        "super-tele": 0.568
+      },
+      "median_error_pct_confident_half": 10.7,
+      "median_error_pct_unsure_half": 31.3
+    },
+    "Phase A: range output, ConvNeXt-S 384": {
+      "n": 10956,
+      "n_photographers": 1424,
+      "median_error_pct": 18.0,
+      "median_error_stops": 0.239,
+      "mean_error_stops": 0.382,
+      "median_error_pct_ci": [
+        16.5,
+        19.7
+      ],
+      "range_accuracy_ci": [
+        0.617,
+        0.645
+      ],
+      "within_10pct": 0.368,
+      "within_25pct": 0.636,
+      "within_50pct": 0.851,
+      "off_by_2x_or_more": 0.088,
+      "range_accuracy": 0.631,
+      "range_within_one": 0.969,
+      "n_by_true_range": {
+        "ultra-wide": 345,
+        "wide": 3615,
+        "standard": 3342,
+        "short tele": 2117,
+        "telephoto": 977,
+        "super-tele": 560
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 20.6,
+        "wide": 7.7,
+        "standard": 19.1,
+        "short tele": 26.7,
+        "telephoto": 46.8,
+        "super-tele": 62.3
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 20.4,
+        "wide": 3.2,
+        "standard": -0.6,
+        "short tele": -9.3,
+        "telephoto": -28.2,
+        "super-tele": -37.0
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 24.0,
+        "compact": 17.1,
+        "phone": 4.1
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.608,
+        "compact": 0.582,
+        "phone": 0.845
+      },
+      "median_error_pct_by_type": {
+        "portrait": 20.0,
+        "landscape": 13.9,
+        "mix": 12.6,
+        "other": 21.6
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1102,
+          "range_accuracy": 0.642,
+          "median_error_pct": 11.0,
+          "bias_pct": 7.2
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 831,
+          "range_accuracy": 0.625,
+          "median_error_pct": 25.5,
+          "bias_pct": -8.8
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 245,
+          "range_accuracy": 0.322,
+          "median_error_pct": 62.6,
+          "bias_pct": -37.4
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1082,
+          "range_accuracy": 0.755,
+          "median_error_pct": 7.5,
+          "bias_pct": 2.5
+        },
+        "non-landscape, 135mm+": {
+          "n": 1292,
+          "range_accuracy": 0.485,
+          "median_error_pct": 49.8,
+          "bias_pct": -29.8
+        }
+      },
+      "interval_80_coverage": 0.807,
+      "interval_80_coverage_raw": 0.554,
+      "interval_80_median_width_x": 2.14,
+      "interval_80_median_width_x_raw": 1.43,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.661,
+        "wide": 0.885,
+        "standard": 0.856,
+        "short tele": 0.775,
+        "telephoto": 0.622,
+        "super-tele": 0.536
+      },
+      "median_error_pct_confident_half": 9.6,
+      "median_error_pct_unsure_half": 29.4
+    },
+    "Phase B: ConvNeXt-S 384, 3.5x more photos": {
+      "n": 10956,
+      "n_photographers": 1424,
+      "median_error_pct": 14.27,
+      "median_error_stops": 0.192,
+      "mean_error_stops": 0.332,
+      "median_error_pct_ci": [
+        13.0,
+        15.7
+      ],
+      "range_accuracy_ci": [
+        0.664,
+        0.693
+      ],
+      "within_10pct": 0.424,
+      "within_25pct": 0.687,
+      "within_50pct": 0.88,
+      "off_by_2x_or_more": 0.064,
+      "range_accuracy": 0.679,
+      "range_within_one": 0.977,
+      "n_by_true_range": {
+        "ultra-wide": 345,
+        "wide": 3615,
+        "standard": 3342,
+        "short tele": 2117,
+        "telephoto": 977,
+        "super-tele": 560
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 15.8,
+        "wide": 6.6,
+        "standard": 15.0,
+        "short tele": 24.8,
+        "telephoto": 33.2,
+        "super-tele": 45.7
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 14.2,
+        "wide": 2.7,
+        "standard": -1.4,
+        "short tele": -6.8,
+        "telephoto": -15.1,
+        "super-tele": -26.5
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 19.9,
+        "compact": 13.3,
+        "phone": 3.6
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.666,
+        "compact": 0.626,
+        "phone": 0.868
+      },
+      "median_error_pct_by_type": {
+        "portrait": 16.1,
+        "landscape": 11.7,
+        "mix": 9.7,
+        "other": 17.6
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1102,
+          "range_accuracy": 0.688,
+          "median_error_pct": 9.1,
+          "bias_pct": 4.6
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 831,
+          "range_accuracy": 0.649,
+          "median_error_pct": 22.5,
+          "bias_pct": -6.4
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 245,
+          "range_accuracy": 0.498,
+          "median_error_pct": 34.0,
+          "bias_pct": -22.7
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1082,
+          "range_accuracy": 0.783,
+          "median_error_pct": 6.5,
+          "bias_pct": 2.4
+        },
+        "non-landscape, 135mm+": {
+          "n": 1292,
+          "range_accuracy": 0.577,
+          "median_error_pct": 37.5,
+          "bias_pct": -18.7
+        }
+      },
+      "interval_80_coverage": 0.804,
+      "interval_80_coverage_raw": 0.668,
+      "interval_80_median_width_x": 1.89,
+      "interval_80_median_width_x_raw": 1.53,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.696,
+        "wide": 0.908,
+        "standard": 0.823,
+        "short tele": 0.734,
+        "telephoto": 0.678,
+        "super-tele": 0.573
+      },
+      "median_error_pct_confident_half": 7.4,
+      "median_error_pct_unsure_half": 26.5
+    },
+    "Phase C first step: DINOv2 ViT-B at 224 px": {
+      "n": 10956,
+      "n_photographers": 1424,
+      "median_error_pct": 12.45,
+      "median_error_stops": 0.169,
+      "mean_error_stops": 0.295,
+      "median_error_pct_ci": [
+        11.4,
+        13.6
+      ],
+      "range_accuracy_ci": [
+        0.704,
+        0.73
+      ],
+      "within_10pct": 0.457,
+      "within_25pct": 0.722,
+      "within_50pct": 0.904,
+      "off_by_2x_or_more": 0.048,
+      "range_accuracy": 0.717,
+      "range_within_one": 0.984,
+      "n_by_true_range": {
+        "ultra-wide": 345,
+        "wide": 3615,
+        "standard": 3342,
+        "short tele": 2117,
+        "telephoto": 977,
+        "super-tele": 560
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 12.6,
+        "wide": 6.1,
+        "standard": 13.3,
+        "short tele": 19.0,
+        "telephoto": 27.4,
+        "super-tele": 37.9
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 10.5,
+        "wide": 2.3,
+        "standard": -0.4,
+        "short tele": -3.3,
+        "telephoto": -11.2,
+        "super-tele": -22.6
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 17.5,
+        "compact": 11.2,
+        "phone": 3.3
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.699,
+        "compact": 0.684,
+        "phone": 0.872
+      },
+      "median_error_pct_by_type": {
+        "portrait": 13.9,
+        "landscape": 10.3,
+        "mix": 9.3,
+        "other": 14.5
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1102,
+          "range_accuracy": 0.721,
+          "median_error_pct": 8.3,
+          "bias_pct": 4.0
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 831,
+          "range_accuracy": 0.739,
+          "median_error_pct": 17.2,
+          "bias_pct": -2.7
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 245,
+          "range_accuracy": 0.567,
+          "median_error_pct": 28.2,
+          "bias_pct": -15.7
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1082,
+          "range_accuracy": 0.79,
+          "median_error_pct": 6.1,
+          "bias_pct": 2.2
+        },
+        "non-landscape, 135mm+": {
+          "n": 1292,
+          "range_accuracy": 0.629,
+          "median_error_pct": 31.5,
+          "bias_pct": -14.5
+        }
+      },
+      "interval_80_coverage": 0.81,
+      "interval_80_coverage_raw": 0.716,
+      "interval_80_median_width_x": 1.74,
+      "interval_80_median_width_x_raw": 1.52,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.699,
+        "wide": 0.915,
+        "standard": 0.82,
+        "short tele": 0.749,
+        "telephoto": 0.686,
+        "super-tele": 0.588
+      },
+      "median_error_pct_confident_half": 6.4,
+      "median_error_pct_unsure_half": 24.4
+    },
+    "Phase C: DINOv2 ViT-B, corrected labels": {
+      "n": 10956,
+      "n_photographers": 1424,
+      "median_error_pct": 11.86,
+      "median_error_stops": 0.162,
+      "mean_error_stops": 0.284,
+      "median_error_pct_ci": [
+        11.0,
+        12.9
+      ],
+      "range_accuracy_ci": [
+        0.717,
+        0.745
+      ],
+      "within_10pct": 0.463,
+      "within_25pct": 0.733,
+      "within_50pct": 0.902,
+      "off_by_2x_or_more": 0.044,
+      "range_accuracy": 0.731,
+      "range_within_one": 0.985,
+      "n_by_true_range": {
+        "ultra-wide": 345,
+        "wide": 3615,
+        "standard": 3342,
+        "short tele": 2117,
+        "telephoto": 977,
+        "super-tele": 560
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 13.7,
+        "wide": 6.2,
+        "standard": 11.7,
+        "short tele": 20.3,
+        "telephoto": 25.3,
+        "super-tele": 32.8
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 10.5,
+        "wide": 3.1,
+        "standard": 2.2,
+        "short tele": -2.1,
+        "telephoto": -2.5,
+        "super-tele": -19.2
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 16.6,
+        "compact": 11.3,
+        "phone": 3.3
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.712,
+        "compact": 0.702,
+        "phone": 0.884
+      },
+      "median_error_pct_by_type": {
+        "portrait": 13.8,
+        "landscape": 9.8,
+        "mix": 8.4,
+        "other": 14.3
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1102,
+          "range_accuracy": 0.667,
+          "median_error_pct": 9.0,
+          "bias_pct": 6.0
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 831,
+          "range_accuracy": 0.669,
+          "median_error_pct": 19.0,
+          "bias_pct": -0.0
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 245,
+          "range_accuracy": 0.588,
+          "median_error_pct": 25.5,
+          "bias_pct": -10.5
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1082,
+          "range_accuracy": 0.794,
+          "median_error_pct": 5.6,
+          "bias_pct": 2.0
+        },
+        "non-landscape, 135mm+": {
+          "n": 1292,
+          "range_accuracy": 0.683,
+          "median_error_pct": 28.4,
+          "bias_pct": -8.6
+        }
+      },
+      "interval_80_coverage": 0.816,
+      "interval_80_coverage_raw": 0.717,
+      "interval_80_median_width_x": 1.74,
+      "interval_80_median_width_x_raw": 1.51,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.73,
+        "wide": 0.905,
+        "standard": 0.846,
+        "short tele": 0.755,
+        "telephoto": 0.689,
+        "super-tele": 0.579
+      },
+      "median_error_pct_confident_half": 6.3,
+      "median_error_pct_unsure_half": 22.1
+    }
+  },
+  "clean_test_photos": {
+    "Constant: always the training median": {
+      "n": 10294,
+      "n_photographers": 1421,
+      "median_error_pct": 61.54,
+      "median_error_stops": 0.692,
+      "mean_error_stops": 0.912,
+      "median_error_pct_ci": [
+        61.5,
+        61.5
+      ],
+      "range_accuracy_ci": [
+        0.274,
+        0.322
+      ],
+      "within_10pct": 0.072,
+      "within_25pct": 0.268,
+      "within_50pct": 0.511,
+      "off_by_2x_or_more": 0.283,
+      "range_accuracy": 0.298,
+      "range_within_one": 0.829,
+      "n_by_true_range": {
+        "ultra-wide": 300,
+        "wide": 3459,
+        "standard": 3069,
+        "short tele": 2009,
+        "telephoto": 924,
+        "super-tele": 533
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 148.5,
+        "wide": 55.6,
+        "standard": 17.6,
+        "short tele": 107.9,
+        "telephoto": 364.3,
+        "super-tele": 928.6
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 148.5,
+        "wide": 55.6,
+        "standard": -1.6,
+        "short tele": -51.9,
+        "telephoto": -78.5,
+        "super-tele": -90.3
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 75.0,
+        "compact": 39.0,
+        "phone": 61.5
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.276,
+        "compact": 0.449,
+        "phone": 0.035
+      },
+      "median_error_pct_by_type": {
+        "portrait": 61.5,
+        "landscape": 53.3,
+        "mix": 58.8,
+        "other": 61.5
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1090,
+          "range_accuracy": 0.0,
+          "median_error_pct": 53.3,
+          "bias_pct": 53.3
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 829,
+          "range_accuracy": 0.0,
+          "median_error_pct": 102.9,
+          "bias_pct": -50.7
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 186,
+          "range_accuracy": 0.0,
+          "median_error_pct": 386.9,
+          "bias_pct": -79.5
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1011,
+          "range_accuracy": 0.0,
+          "median_error_pct": 61.5,
+          "bias_pct": 61.5
+        },
+        "non-landscape, 135mm+": {
+          "n": 1271,
+          "range_accuracy": 0.0,
+          "median_error_pct": 442.9,
+          "bias_pct": -81.6
+        }
+      }
+    },
+    "Type only: the median of the predicted type": {
+      "n": 10294,
+      "n_photographers": 1421,
+      "median_error_pct": 61.29,
+      "median_error_stops": 0.69,
+      "mean_error_stops": 0.896,
+      "median_error_pct_ci": [
+        55.2,
+        68.9
+      ],
+      "range_accuracy_ci": [
+        0.274,
+        0.322
+      ],
+      "within_10pct": 0.114,
+      "within_25pct": 0.21,
+      "within_50pct": 0.547,
+      "off_by_2x_or_more": 0.294,
+      "range_accuracy": 0.298,
+      "range_within_one": 0.829,
+      "n_by_true_range": {
+        "ultra-wide": 300,
+        "wide": 3459,
+        "standard": 3069,
+        "short tele": 2009,
+        "telephoto": 924,
+        "super-tele": 533
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 150.7,
+        "wide": 61.3,
+        "standard": 22.4,
+        "short tele": 100.0,
+        "telephoto": 300.0,
+        "super-tele": 820.4
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 150.7,
+        "wide": 61.3,
+        "standard": -1.0,
+        "short tele": -50.0,
+        "telephoto": -75.0,
+        "super-tele": -89.1
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 72.4,
+        "compact": 42.9,
+        "phone": 78.6
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.276,
+        "compact": 0.449,
+        "phone": 0.035
+      },
+      "median_error_pct_by_type": {
+        "portrait": 70.0,
+        "landscape": 37.3,
+        "mix": 37.3,
+        "other": 81.2
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1090,
+          "range_accuracy": 0.0,
+          "median_error_pct": 81.8,
+          "bias_pct": 81.8
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 829,
+          "range_accuracy": 0.0,
+          "median_error_pct": 70.8,
+          "bias_pct": -41.5
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 186,
+          "range_accuracy": 0.0,
+          "median_error_pct": 472.1,
+          "bias_pct": -82.5
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1011,
+          "range_accuracy": 0.0,
+          "median_error_pct": 37.3,
+          "bias_pct": 37.3
+        },
+        "non-landscape, 135mm+": {
+          "n": 1271,
+          "range_accuracy": 0.0,
+          "median_error_pct": 374.6,
+          "bias_pct": -78.9
+        }
+      }
+    },
+    "Original: ConvNeXt-T 224, one number": {
+      "n": 10294,
+      "n_photographers": 1421,
+      "median_error_pct": 23.11,
+      "median_error_stops": 0.3,
+      "mean_error_stops": 0.441,
+      "median_error_pct_ci": [
+        21.9,
+        24.4
+      ],
+      "range_accuracy_ci": [
+        0.568,
+        0.597
+      ],
+      "within_10pct": 0.285,
+      "within_25pct": 0.574,
+      "within_50pct": 0.821,
+      "off_by_2x_or_more": 0.105,
+      "range_accuracy": 0.582,
+      "range_within_one": 0.958,
+      "n_by_true_range": {
+        "ultra-wide": 300,
+        "wide": 3459,
+        "standard": 3069,
+        "short tele": 2009,
+        "telephoto": 924,
+        "super-tele": 533
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 32.7,
+        "wide": 11.8,
+        "standard": 23.5,
+        "short tele": 35.0,
+        "telephoto": 54.0,
+        "super-tele": 73.2
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 32.7,
+        "wide": 6.7,
+        "standard": -1.0,
+        "short tele": -13.7,
+        "telephoto": -32.0,
+        "super-tele": -42.0
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 28.4,
+        "compact": 23.6,
+        "phone": 8.7
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.562,
+        "compact": 0.535,
+        "phone": 0.769
+      },
+      "median_error_pct_by_type": {
+        "portrait": 25.1,
+        "landscape": 19.5,
+        "mix": 18.4,
+        "other": 26.1
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1090,
+          "range_accuracy": 0.625,
+          "median_error_pct": 15.0,
+          "bias_pct": 11.5
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 829,
+          "range_accuracy": 0.526,
+          "median_error_pct": 30.8,
+          "bias_pct": -12.4
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 186,
+          "range_accuracy": 0.258,
+          "median_error_pct": 84.3,
+          "bias_pct": -45.7
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1011,
+          "range_accuracy": 0.721,
+          "median_error_pct": 12.3,
+          "bias_pct": 5.4
+        },
+        "non-landscape, 135mm+": {
+          "n": 1271,
+          "range_accuracy": 0.436,
+          "median_error_pct": 59.2,
+          "bias_pct": -33.6
+        }
+      }
+    },
+    "Phase A: range output, ConvNeXt-T 224": {
+      "n": 10294,
+      "n_photographers": 1421,
+      "median_error_pct": 20.65,
+      "median_error_stops": 0.271,
+      "mean_error_stops": 0.422,
+      "median_error_pct_ci": [
+        19.1,
+        21.9
+      ],
+      "range_accuracy_ci": [
+        0.597,
+        0.628
+      ],
+      "within_10pct": 0.342,
+      "within_25pct": 0.598,
+      "within_50pct": 0.823,
+      "off_by_2x_or_more": 0.105,
+      "range_accuracy": 0.613,
+      "range_within_one": 0.958,
+      "n_by_true_range": {
+        "ultra-wide": 300,
+        "wide": 3459,
+        "standard": 3069,
+        "short tele": 2009,
+        "telephoto": 924,
+        "super-tele": 533
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 30.8,
+        "wide": 8.4,
+        "standard": 22.9,
+        "short tele": 29.7,
+        "telephoto": 52.2,
+        "super-tele": 69.3
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 30.8,
+        "wide": 3.6,
+        "standard": -0.6,
+        "short tele": -8.7,
+        "telephoto": -30.0,
+        "super-tele": -40.5
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 26.9,
+        "compact": 20.5,
+        "phone": 4.2
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.582,
+        "compact": 0.562,
+        "phone": 0.843
+      },
+      "median_error_pct_by_type": {
+        "portrait": 22.9,
+        "landscape": 16.2,
+        "mix": 15.8,
+        "other": 23.3
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1090,
+          "range_accuracy": 0.628,
+          "median_error_pct": 12.7,
+          "bias_pct": 8.6
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 829,
+          "range_accuracy": 0.602,
+          "median_error_pct": 25.9,
+          "bias_pct": -7.3
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 186,
+          "range_accuracy": 0.285,
+          "median_error_pct": 77.5,
+          "bias_pct": -43.7
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1011,
+          "range_accuracy": 0.743,
+          "median_error_pct": 8.2,
+          "bias_pct": 2.5
+        },
+        "non-landscape, 135mm+": {
+          "n": 1271,
+          "range_accuracy": 0.474,
+          "median_error_pct": 54.9,
+          "bias_pct": -31.8
+        }
+      },
+      "interval_80_coverage": 0.8,
+      "interval_80_coverage_raw": 0.542,
+      "interval_80_median_width_x": 2.27,
+      "interval_80_median_width_x_raw": 1.47,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.603,
+        "wide": 0.877,
+        "standard": 0.837,
+        "short tele": 0.771,
+        "telephoto": 0.642,
+        "super-tele": 0.583
+      },
+      "median_error_pct_confident_half": 11.1,
+      "median_error_pct_unsure_half": 31.7
+    },
+    "Phase A: range output, ConvNeXt-S 384": {
+      "n": 10294,
+      "n_photographers": 1421,
+      "median_error_pct": 18.85,
+      "median_error_stops": 0.249,
+      "mean_error_stops": 0.388,
+      "median_error_pct_ci": [
+        17.4,
+        20.0
+      ],
+      "range_accuracy_ci": [
+        0.616,
+        0.646
+      ],
+      "within_10pct": 0.36,
+      "within_25pct": 0.628,
+      "within_50pct": 0.847,
+      "off_by_2x_or_more": 0.09,
+      "range_accuracy": 0.631,
+      "range_within_one": 0.968,
+      "n_by_true_range": {
+        "ultra-wide": 300,
+        "wide": 3459,
+        "standard": 3069,
+        "short tele": 2009,
+        "telephoto": 924,
+        "super-tele": 533
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 27.4,
+        "wide": 7.8,
+        "standard": 20.4,
+        "short tele": 27.5,
+        "telephoto": 46.6,
+        "super-tele": 61.4
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 27.4,
+        "wide": 3.2,
+        "standard": -0.7,
+        "short tele": -9.6,
+        "telephoto": -27.9,
+        "super-tele": -37.0
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 24.2,
+        "compact": 18.5,
+        "phone": 4.0
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.606,
+        "compact": 0.577,
+        "phone": 0.846
+      },
+      "median_error_pct_by_type": {
+        "portrait": 20.3,
+        "landscape": 14.3,
+        "mix": 13.1,
+        "other": 22.2
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1090,
+          "range_accuracy": 0.645,
+          "median_error_pct": 11.1,
+          "bias_pct": 7.3
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 829,
+          "range_accuracy": 0.625,
+          "median_error_pct": 25.6,
+          "bias_pct": -8.8
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 186,
+          "range_accuracy": 0.301,
+          "median_error_pct": 63.1,
+          "bias_pct": -37.9
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1011,
+          "range_accuracy": 0.754,
+          "median_error_pct": 7.4,
+          "bias_pct": 2.5
+        },
+        "non-landscape, 135mm+": {
+          "n": 1271,
+          "range_accuracy": 0.485,
+          "median_error_pct": 49.8,
+          "bias_pct": -29.7
+        }
+      },
+      "interval_80_coverage": 0.803,
+      "interval_80_coverage_raw": 0.545,
+      "interval_80_median_width_x": 2.15,
+      "interval_80_median_width_x_raw": 1.43,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.61,
+        "wide": 0.883,
+        "standard": 0.85,
+        "short tele": 0.771,
+        "telephoto": 0.632,
+        "super-tele": 0.542
+      },
+      "median_error_pct_confident_half": 10.0,
+      "median_error_pct_unsure_half": 29.9
+    },
+    "Phase B: ConvNeXt-S 384, 3.5x more photos": {
+      "n": 10294,
+      "n_photographers": 1421,
+      "median_error_pct": 14.82,
+      "median_error_stops": 0.199,
+      "mean_error_stops": 0.337,
+      "median_error_pct_ci": [
+        13.6,
+        16.0
+      ],
+      "range_accuracy_ci": [
+        0.662,
+        0.693
+      ],
+      "within_10pct": 0.416,
+      "within_25pct": 0.68,
+      "within_50pct": 0.876,
+      "off_by_2x_or_more": 0.065,
+      "range_accuracy": 0.678,
+      "range_within_one": 0.977,
+      "n_by_true_range": {
+        "ultra-wide": 300,
+        "wide": 3459,
+        "standard": 3069,
+        "short tele": 2009,
+        "telephoto": 924,
+        "super-tele": 533
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 18.8,
+        "wide": 6.6,
+        "standard": 15.8,
+        "short tele": 25.4,
+        "telephoto": 33.8,
+        "super-tele": 45.4
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 16.6,
+        "wide": 2.7,
+        "standard": -1.7,
+        "short tele": -7.0,
+        "telephoto": -14.8,
+        "super-tele": -26.0
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 20.0,
+        "compact": 14.3,
+        "phone": 3.5
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.666,
+        "compact": 0.614,
+        "phone": 0.868
+      },
+      "median_error_pct_by_type": {
+        "portrait": 16.3,
+        "landscape": 12.0,
+        "mix": 10.2,
+        "other": 18.2
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1090,
+          "range_accuracy": 0.688,
+          "median_error_pct": 9.3,
+          "bias_pct": 4.6
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 829,
+          "range_accuracy": 0.648,
+          "median_error_pct": 22.5,
+          "bias_pct": -6.4
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 186,
+          "range_accuracy": 0.468,
+          "median_error_pct": 34.2,
+          "bias_pct": -22.7
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1011,
+          "range_accuracy": 0.786,
+          "median_error_pct": 6.6,
+          "bias_pct": 2.4
+        },
+        "non-landscape, 135mm+": {
+          "n": 1271,
+          "range_accuracy": 0.577,
+          "median_error_pct": 37.4,
+          "bias_pct": -18.5
+        }
+      },
+      "interval_80_coverage": 0.799,
+      "interval_80_coverage_raw": 0.66,
+      "interval_80_median_width_x": 1.9,
+      "interval_80_median_width_x_raw": 1.53,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.657,
+        "wide": 0.907,
+        "standard": 0.815,
+        "short tele": 0.726,
+        "telephoto": 0.677,
+        "super-tele": 0.576
+      },
+      "median_error_pct_confident_half": 7.7,
+      "median_error_pct_unsure_half": 26.8
+    },
+    "Phase C first step: DINOv2 ViT-B at 224 px": {
+      "n": 10294,
+      "n_photographers": 1421,
+      "median_error_pct": 12.8,
+      "median_error_stops": 0.174,
+      "mean_error_stops": 0.299,
+      "median_error_pct_ci": [
+        11.9,
+        13.8
+      ],
+      "range_accuracy_ci": [
+        0.704,
+        0.732
+      ],
+      "within_10pct": 0.449,
+      "within_25pct": 0.715,
+      "within_50pct": 0.901,
+      "off_by_2x_or_more": 0.05,
+      "range_accuracy": 0.718,
+      "range_within_one": 0.983,
+      "n_by_true_range": {
+        "ultra-wide": 300,
+        "wide": 3459,
+        "standard": 3069,
+        "short tele": 2009,
+        "telephoto": 924,
+        "super-tele": 533
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 17.2,
+        "wide": 6.1,
+        "standard": 14.3,
+        "short tele": 19.2,
+        "telephoto": 27.3,
+        "super-tele": 38.3
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 12.0,
+        "wide": 2.3,
+        "standard": -0.7,
+        "short tele": -3.4,
+        "telephoto": -11.2,
+        "super-tele": -23.1
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 17.5,
+        "compact": 12.0,
+        "phone": 3.3
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.699,
+        "compact": 0.68,
+        "phone": 0.873
+      },
+      "median_error_pct_by_type": {
+        "portrait": 14.1,
+        "landscape": 10.5,
+        "mix": 9.7,
+        "other": 15.0
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1090,
+          "range_accuracy": 0.725,
+          "median_error_pct": 8.3,
+          "bias_pct": 4.0
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 829,
+          "range_accuracy": 0.739,
+          "median_error_pct": 17.2,
+          "bias_pct": -2.7
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 186,
+          "range_accuracy": 0.543,
+          "median_error_pct": 29.2,
+          "bias_pct": -18.2
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1011,
+          "range_accuracy": 0.798,
+          "median_error_pct": 6.1,
+          "bias_pct": 2.2
+        },
+        "non-landscape, 135mm+": {
+          "n": 1271,
+          "range_accuracy": 0.629,
+          "median_error_pct": 31.4,
+          "bias_pct": -14.6
+        }
+      },
+      "interval_80_coverage": 0.806,
+      "interval_80_coverage_raw": 0.71,
+      "interval_80_median_width_x": 1.75,
+      "interval_80_median_width_x_raw": 1.53,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.653,
+        "wide": 0.914,
+        "standard": 0.814,
+        "short tele": 0.746,
+        "telephoto": 0.685,
+        "super-tele": 0.585
+      },
+      "median_error_pct_confident_half": 6.7,
+      "median_error_pct_unsure_half": 24.5
+    },
+    "Phase C: DINOv2 ViT-B, corrected labels": {
+      "n": 10294,
+      "n_photographers": 1421,
+      "median_error_pct": 12.18,
+      "median_error_stops": 0.166,
+      "mean_error_stops": 0.288,
+      "median_error_pct_ci": [
+        11.2,
+        13.1
+      ],
+      "range_accuracy_ci": [
+        0.715,
+        0.746
+      ],
+      "within_10pct": 0.457,
+      "within_25pct": 0.726,
+      "within_50pct": 0.899,
+      "off_by_2x_or_more": 0.045,
+      "range_accuracy": 0.731,
+      "range_within_one": 0.985,
+      "n_by_true_range": {
+        "ultra-wide": 300,
+        "wide": 3459,
+        "standard": 3069,
+        "short tele": 2009,
+        "telephoto": 924,
+        "super-tele": 533
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 16.3,
+        "wide": 6.1,
+        "standard": 12.2,
+        "short tele": 20.5,
+        "telephoto": 25.6,
+        "super-tele": 33.0
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 12.9,
+        "wide": 3.1,
+        "standard": 1.8,
+        "short tele": -2.1,
+        "telephoto": -1.1,
+        "super-tele": -19.6
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 16.6,
+        "compact": 12.0,
+        "phone": 3.3
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.712,
+        "compact": 0.694,
+        "phone": 0.885
+      },
+      "median_error_pct_by_type": {
+        "portrait": 13.9,
+        "landscape": 9.8,
+        "mix": 8.9,
+        "other": 14.5
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1090,
+          "range_accuracy": 0.67,
+          "median_error_pct": 9.0,
+          "bias_pct": 6.0
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 829,
+          "range_accuracy": 0.669,
+          "median_error_pct": 19.0,
+          "bias_pct": -0.0
+        },
+        "landscape, 135mm+ [counter-stereotype]": {
+          "n": 186,
+          "range_accuracy": 0.565,
+          "median_error_pct": 28.4,
+          "bias_pct": -10.5
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1011,
+          "range_accuracy": 0.8,
+          "median_error_pct": 5.6,
+          "bias_pct": 2.1
+        },
+        "non-landscape, 135mm+": {
+          "n": 1271,
+          "range_accuracy": 0.685,
+          "median_error_pct": 28.3,
+          "bias_pct": -8.6
+        }
+      },
+      "interval_80_coverage": 0.813,
+      "interval_80_coverage_raw": 0.712,
+      "interval_80_median_width_x": 1.75,
+      "interval_80_median_width_x_raw": 1.52,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.693,
+        "wide": 0.903,
+        "standard": 0.841,
+        "short tele": 0.754,
+        "telephoto": 0.687,
+        "super-tele": 0.576
+      },
+      "median_error_pct_confident_half": 6.4,
+      "median_error_pct_unsure_half": 22.3
+    }
+  },
+  "within_geocalib_trained_range": {
+    "Constant: always the training median": {
+      "n": 7533,
+      "n_photographers": 1182,
+      "median_error_pct": 44.83,
+      "median_error_stops": 0.534,
+      "mean_error_stops": 0.496,
+      "median_error_pct_ci": [
+        39.3,
+        46.9
+      ],
+      "range_accuracy_ci": [
+        0.399,
+        0.475
+      ],
+      "within_10pct": 0.102,
+      "within_25pct": 0.397,
+      "within_50pct": 0.653,
+      "off_by_2x_or_more": 0.047,
+      "range_accuracy": 0.438,
+      "range_within_one": 0.957,
+      "n_by_true_range": {
+        "ultra-wide": 325,
+        "wide": 3615,
+        "standard": 3301,
+        "short tele": 292
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 133.3,
+        "wide": 54.4,
+        "standard": 17.6,
+        "short tele": 99.5
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 133.3,
+        "wide": 54.4,
+        "standard": 1.4,
+        "short tele": -49.9
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 43.8,
+        "compact": 20.7,
+        "phone": 61.5
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.48,
+        "compact": 0.593,
+        "phone": 0.036
+      },
+      "median_error_pct_by_type": {
+        "portrait": 38.1,
+        "landscape": 44.8,
+        "mix": 45.5,
+        "other": 45.3
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1101,
+          "range_accuracy": 0.0,
+          "median_error_pct": 53.3,
+          "bias_pct": 53.3
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 141,
+          "range_accuracy": 0.0,
+          "median_error_pct": 101.0,
+          "bias_pct": -50.2
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1076,
+          "range_accuracy": 0.0,
+          "median_error_pct": 61.5,
+          "bias_pct": 61.5
+        },
+        "non-landscape, 135mm+": {
+          "n": 0,
+          "range_accuracy": NaN,
+          "median_error_pct": NaN,
+          "bias_pct": NaN
+        }
+      }
+    },
+    "Type only: the median of the predicted type": {
+      "n": 7533,
+      "n_photographers": 1182,
+      "median_error_pct": 38.89,
+      "median_error_stops": 0.474,
+      "mean_error_stops": 0.529,
+      "median_error_pct_ci": [
+        37.3,
+        41.7
+      ],
+      "range_accuracy_ci": [
+        0.399,
+        0.475
+      ],
+      "within_10pct": 0.174,
+      "within_25pct": 0.312,
+      "within_50pct": 0.692,
+      "off_by_2x_or_more": 0.083,
+      "range_accuracy": 0.438,
+      "range_within_one": 0.957,
+      "n_by_true_range": {
+        "ultra-wide": 325,
+        "wide": 3615,
+        "standard": 3301,
+        "short tele": 292
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 134.7,
+        "wide": 58.7,
+        "standard": 21.7,
+        "short tele": 70.0
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 134.7,
+        "wide": 58.7,
+        "standard": -0.8,
+        "short tele": -41.2
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 40.0,
+        "compact": 32.6,
+        "phone": 78.6
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.48,
+        "compact": 0.593,
+        "phone": 0.036
+      },
+      "median_error_pct_by_type": {
+        "portrait": 43.3,
+        "landscape": 30.0,
+        "mix": 35.0,
+        "other": 52.4
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1101,
+          "range_accuracy": 0.0,
+          "median_error_pct": 81.8,
+          "bias_pct": 81.8
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 141,
+          "range_accuracy": 0.0,
+          "median_error_pct": 68.8,
+          "bias_pct": -40.8
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1076,
+          "range_accuracy": 0.0,
+          "median_error_pct": 37.3,
+          "bias_pct": 37.3
+        },
+        "non-landscape, 135mm+": {
+          "n": 0,
+          "range_accuracy": NaN,
+          "median_error_pct": NaN,
+          "bias_pct": NaN
+        }
+      }
+    },
+    "Original: ConvNeXt-T 224, one number": {
+      "n": 7533,
+      "n_photographers": 1182,
+      "median_error_pct": 17.0,
+      "median_error_stops": 0.227,
+      "mean_error_stops": 0.333,
+      "median_error_pct_ci": [
+        16.1,
+        18.0
+      ],
+      "range_accuracy_ci": [
+        0.622,
+        0.657
+      ],
+      "within_10pct": 0.352,
+      "within_25pct": 0.669,
+      "within_50pct": 0.866,
+      "off_by_2x_or_more": 0.051,
+      "range_accuracy": 0.639,
+      "range_within_one": 0.978,
+      "n_by_true_range": {
+        "ultra-wide": 325,
+        "wide": 3615,
+        "standard": 3301,
+        "short tele": 292
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 27.1,
+        "wide": 11.8,
+        "standard": 22.8,
+        "short tele": 30.9
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 27.1,
+        "wide": 6.5,
+        "standard": -1.2,
+        "short tele": -10.0
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 21.5,
+        "compact": 18.2,
+        "phone": 8.4
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.62,
+        "compact": 0.595,
+        "phone": 0.771
+      },
+      "median_error_pct_by_type": {
+        "portrait": 19.0,
+        "landscape": 16.1,
+        "mix": 15.0,
+        "other": 17.2
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1101,
+          "range_accuracy": 0.623,
+          "median_error_pct": 14.8,
+          "bias_pct": 11.5
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 141,
+          "range_accuracy": 0.489,
+          "median_error_pct": 25.6,
+          "bias_pct": -5.6
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1076,
+          "range_accuracy": 0.718,
+          "median_error_pct": 12.2,
+          "bias_pct": 5.4
+        },
+        "non-landscape, 135mm+": {
+          "n": 0,
+          "range_accuracy": NaN,
+          "median_error_pct": NaN,
+          "bias_pct": NaN
+        }
+      }
+    },
+    "Phase A: range output, ConvNeXt-T 224": {
+      "n": 7533,
+      "n_photographers": 1182,
+      "median_error_pct": 14.32,
+      "median_error_stops": 0.193,
+      "mean_error_stops": 0.322,
+      "median_error_pct_ci": [
+        13.0,
+        15.8
+      ],
+      "range_accuracy_ci": [
+        0.637,
+        0.676
+      ],
+      "within_10pct": 0.424,
+      "within_25pct": 0.686,
+      "within_50pct": 0.864,
+      "off_by_2x_or_more": 0.057,
+      "range_accuracy": 0.657,
+      "range_within_one": 0.976,
+      "n_by_true_range": {
+        "ultra-wide": 325,
+        "wide": 3615,
+        "standard": 3301,
+        "short tele": 292
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 25.7,
+        "wide": 8.5,
+        "standard": 21.8,
+        "short tele": 26.3
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 24.9,
+        "wide": 3.7,
+        "standard": -0.5,
+        "short tele": -2.6
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 21.4,
+        "compact": 14.9,
+        "phone": 4.1
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.622,
+        "compact": 0.599,
+        "phone": 0.849
+      },
+      "median_error_pct_by_type": {
+        "portrait": 18.2,
+        "landscape": 12.0,
+        "mix": 11.7,
+        "other": 14.0
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1101,
+          "range_accuracy": 0.628,
+          "median_error_pct": 12.4,
+          "bias_pct": 8.0
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 141,
+          "range_accuracy": 0.66,
+          "median_error_pct": 24.1,
+          "bias_pct": -1.2
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1076,
+          "range_accuracy": 0.74,
+          "median_error_pct": 8.4,
+          "bias_pct": 2.9
+        },
+        "non-landscape, 135mm+": {
+          "n": 0,
+          "range_accuracy": NaN,
+          "median_error_pct": NaN,
+          "bias_pct": NaN
+        }
+      },
+      "interval_80_coverage": 0.852,
+      "interval_80_coverage_raw": 0.618,
+      "interval_80_median_width_x": 2.19,
+      "interval_80_median_width_x_raw": 1.44,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.646,
+        "wide": 0.88,
+        "standard": 0.846,
+        "short tele": 0.815
+      },
+      "median_error_pct_confident_half": 7.4,
+      "median_error_pct_unsure_half": 24.1
+    },
+    "Phase A: range output, ConvNeXt-S 384": {
+      "n": 7533,
+      "n_photographers": 1182,
+      "median_error_pct": 12.54,
+      "median_error_stops": 0.17,
+      "mean_error_stops": 0.289,
+      "median_error_pct_ci": [
+        11.5,
+        13.8
+      ],
+      "range_accuracy_ci": [
+        0.655,
+        0.691
+      ],
+      "within_10pct": 0.453,
+      "within_25pct": 0.721,
+      "within_50pct": 0.884,
+      "off_by_2x_or_more": 0.047,
+      "range_accuracy": 0.674,
+      "range_within_one": 0.983,
+      "n_by_true_range": {
+        "ultra-wide": 325,
+        "wide": 3615,
+        "standard": 3301,
+        "short tele": 292
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 20.4,
+        "wide": 7.7,
+        "standard": 18.9,
+        "short tele": 22.5
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 20.4,
+        "wide": 3.2,
+        "standard": -0.6,
+        "short tele": -6.5
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 18.1,
+        "compact": 13.3,
+        "phone": 4.0
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.651,
+        "compact": 0.61,
+        "phone": 0.85
+      },
+      "median_error_pct_by_type": {
+        "portrait": 14.7,
+        "landscape": 10.8,
+        "mix": 10.1,
+        "other": 13.7
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1101,
+          "range_accuracy": 0.642,
+          "median_error_pct": 11.0,
+          "bias_pct": 7.2
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 141,
+          "range_accuracy": 0.667,
+          "median_error_pct": 22.4,
+          "bias_pct": -4.2
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1076,
+          "range_accuracy": 0.755,
+          "median_error_pct": 7.5,
+          "bias_pct": 2.5
+        },
+        "non-landscape, 135mm+": {
+          "n": 0,
+          "range_accuracy": NaN,
+          "median_error_pct": NaN,
+          "bias_pct": NaN
+        }
+      },
+      "interval_80_coverage": 0.863,
+      "interval_80_coverage_raw": 0.631,
+      "interval_80_median_width_x": 2.1,
+      "interval_80_median_width_x_raw": 1.4,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.671,
+        "wide": 0.885,
+        "standard": 0.859,
+        "short tele": 0.853
+      },
+      "median_error_pct_confident_half": 7.1,
+      "median_error_pct_unsure_half": 21.6
+    },
+    "Phase B: ConvNeXt-S 384, 3.5x more photos": {
+      "n": 7533,
+      "n_photographers": 1182,
+      "median_error_pct": 10.01,
+      "median_error_stops": 0.138,
+      "mean_error_stops": 0.253,
+      "median_error_pct_ci": [
+        9.3,
+        11.0
+      ],
+      "range_accuracy_ci": [
+        0.694,
+        0.733
+      ],
+      "within_10pct": 0.515,
+      "within_25pct": 0.768,
+      "within_50pct": 0.907,
+      "off_by_2x_or_more": 0.034,
+      "range_accuracy": 0.715,
+      "range_within_one": 0.987,
+      "n_by_true_range": {
+        "ultra-wide": 325,
+        "wide": 3615,
+        "standard": 3301,
+        "short tele": 292
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 16.0,
+        "wide": 6.6,
+        "standard": 14.8,
+        "short tele": 23.2
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 15.0,
+        "wide": 2.7,
+        "standard": -1.5,
+        "short tele": -5.9
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 15.0,
+        "compact": 10.5,
+        "phone": 3.6
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.707,
+        "compact": 0.647,
+        "phone": 0.871
+      },
+      "median_error_pct_by_type": {
+        "portrait": 12.1,
+        "landscape": 8.9,
+        "mix": 8.1,
+        "other": 10.1
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1101,
+          "range_accuracy": 0.688,
+          "median_error_pct": 9.1,
+          "bias_pct": 4.6
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 141,
+          "range_accuracy": 0.66,
+          "median_error_pct": 18.7,
+          "bias_pct": -1.9
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1076,
+          "range_accuracy": 0.783,
+          "median_error_pct": 6.6,
+          "bias_pct": 2.4
+        },
+        "non-landscape, 135mm+": {
+          "n": 0,
+          "range_accuracy": NaN,
+          "median_error_pct": NaN,
+          "bias_pct": NaN
+        }
+      },
+      "interval_80_coverage": 0.86,
+      "interval_80_coverage_raw": 0.741,
+      "interval_80_median_width_x": 1.81,
+      "interval_80_median_width_x_raw": 1.49,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.702,
+        "wide": 0.908,
+        "standard": 0.827,
+        "short tele": 0.801
+      },
+      "median_error_pct_confident_half": 5.4,
+      "median_error_pct_unsure_half": 19.1
+    },
+    "Phase C first step: DINOv2 ViT-B at 224 px": {
+      "n": 7533,
+      "n_photographers": 1182,
+      "median_error_pct": 9.03,
+      "median_error_stops": 0.125,
+      "mean_error_stops": 0.233,
+      "median_error_pct_ci": [
+        8.3,
+        9.9
+      ],
+      "range_accuracy_ci": [
+        0.723,
+        0.759
+      ],
+      "within_10pct": 0.543,
+      "within_25pct": 0.792,
+      "within_50pct": 0.922,
+      "off_by_2x_or_more": 0.031,
+      "range_accuracy": 0.742,
+      "range_within_one": 0.988,
+      "n_by_true_range": {
+        "ultra-wide": 325,
+        "wide": 3615,
+        "standard": 3301,
+        "short tele": 292
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 12.7,
+        "wide": 6.1,
+        "standard": 13.2,
+        "short tele": 18.0
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 10.5,
+        "wide": 2.3,
+        "standard": -0.4,
+        "short tele": -2.0
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 13.3,
+        "compact": 8.9,
+        "phone": 3.3
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.723,
+        "compact": 0.696,
+        "phone": 0.877
+      },
+      "median_error_pct_by_type": {
+        "portrait": 11.0,
+        "landscape": 8.2,
+        "mix": 7.1,
+        "other": 8.7
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1101,
+          "range_accuracy": 0.721,
+          "median_error_pct": 8.3,
+          "bias_pct": 4.0
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 141,
+          "range_accuracy": 0.73,
+          "median_error_pct": 14.7,
+          "bias_pct": 0.5
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1076,
+          "range_accuracy": 0.79,
+          "median_error_pct": 6.1,
+          "bias_pct": 2.2
+        },
+        "non-landscape, 135mm+": {
+          "n": 0,
+          "range_accuracy": NaN,
+          "median_error_pct": NaN,
+          "bias_pct": NaN
+        }
+      },
+      "interval_80_coverage": 0.861,
+      "interval_80_coverage_raw": 0.778,
+      "interval_80_median_width_x": 1.66,
+      "interval_80_median_width_x_raw": 1.47,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.705,
+        "wide": 0.915,
+        "standard": 0.823,
+        "short tele": 0.791
+      },
+      "median_error_pct_confident_half": 4.8,
+      "median_error_pct_unsure_half": 18.4
+    },
+    "Phase C: DINOv2 ViT-B, corrected labels": {
+      "n": 7533,
+      "n_photographers": 1182,
+      "median_error_pct": 8.7,
+      "median_error_stops": 0.12,
+      "mean_error_stops": 0.223,
+      "median_error_pct_ci": [
+        7.9,
+        9.5
+      ],
+      "range_accuracy_ci": [
+        0.745,
+        0.783
+      ],
+      "within_10pct": 0.552,
+      "within_25pct": 0.803,
+      "within_50pct": 0.924,
+      "off_by_2x_or_more": 0.027,
+      "range_accuracy": 0.765,
+      "range_within_one": 0.99,
+      "n_by_true_range": {
+        "ultra-wide": 325,
+        "wide": 3615,
+        "standard": 3301,
+        "short tele": 292
+      },
+      "median_error_pct_by_true_range": {
+        "ultra-wide": 13.7,
+        "wide": 6.2,
+        "standard": 11.6,
+        "short tele": 18.3
+      },
+      "bias_by_true_range_pct": {
+        "ultra-wide": 10.7,
+        "wide": 3.1,
+        "standard": 2.2,
+        "short tele": -1.5
+      },
+      "median_error_pct_by_camera": {
+        "ilc": 12.3,
+        "compact": 9.1,
+        "phone": 3.3
+      },
+      "range_accuracy_by_camera": {
+        "ilc": 0.75,
+        "compact": 0.72,
+        "phone": 0.889
+      },
+      "median_error_pct_by_type": {
+        "portrait": 10.8,
+        "landscape": 7.9,
+        "mix": 7.0,
+        "other": 8.5
+      },
+      "stereotype_check": {
+        "portrait, wide (<35mm) [counter-stereotype]": {
+          "n": 1101,
+          "range_accuracy": 0.667,
+          "median_error_pct": 9.0,
+          "bias_pct": 6.0
+        },
+        "portrait, 70-134mm [stereotype]": {
+          "n": 141,
+          "range_accuracy": 0.681,
+          "median_error_pct": 17.9,
+          "bias_pct": 2.8
+        },
+        "landscape, wide (<35mm) [stereotype]": {
+          "n": 1076,
+          "range_accuracy": 0.794,
+          "median_error_pct": 5.7,
+          "bias_pct": 2.1
+        },
+        "non-landscape, 135mm+": {
+          "n": 0,
+          "range_accuracy": NaN,
+          "median_error_pct": NaN,
+          "bias_pct": NaN
+        }
+      },
+      "interval_80_coverage": 0.869,
+      "interval_80_coverage_raw": 0.783,
+      "interval_80_median_width_x": 1.66,
+      "interval_80_median_width_x_raw": 1.46,
+      "coverage_by_true_range": {
+        "ultra-wide": 0.738,
+        "wide": 0.905,
+        "standard": 0.849,
+        "short tele": 0.795
+      },
+      "median_error_pct_confident_half": 4.6,
+      "median_error_pct_unsure_half": 17.1
+    }
+  },
+  "range_baselines": {
+    "training_median_mm": 42.0,
+    "majority_range": "wide",
+    "majority_range_accuracy": 0.336,
+    "majority_range_accuracy_all": 0.33,
+    "type_only_range_accuracy": 0.347,
+    "type_only_range_accuracy_all": 0.341,
+    "type_only_range_by_type": {
+      "landscape": "wide",
+      "mix": "wide",
+      "other": "wide",
+      "portrait": "standard"
+    },
+    "type_only_share_by_type": {
+      "landscape": 0.391,
+      "mix": 0.419,
+      "other": 0.305,
+      "portrait": 0.343
+    },
+    "type_only_median_mm_by_type": {
+      "landscape": 35.7,
+      "mix": 35.1,
+      "other": 50.0,
+      "portrait": 50.0
+    }
+  },
+  "final_vs_others": {
+    "Constant: always the training median": {
+      "median_error_points": -49.35,
+      "median_error_points_ci": [
+        -50.33,
+        -48.39
+      ],
+      "range_accuracy_points": 43.3,
+      "range_accuracy_points_ci": [
+        40.4,
+        46.3
+      ]
+    },
+    "Type only: the median of the predicted type": {
+      "median_error_points": -49.11,
+      "median_error_points_ci": [
+        -57.06,
+        -43.1
+      ],
+      "range_accuracy_points": 43.3,
+      "range_accuracy_points_ci": [
+        40.4,
+        46.3
+      ]
+    },
+    "Original: ConvNeXt-T 224, one number": {
+      "median_error_points": -10.93,
+      "median_error_points_ci": [
+        -11.69,
+        -10.1
+      ],
+      "range_accuracy_points": 14.9,
+      "range_accuracy_points_ci": [
+        13.6,
+        16.1
+      ]
+    },
+    "Phase A: range output, ConvNeXt-T 224": {
+      "median_error_points": -8.47,
+      "median_error_points_ci": [
+        -9.19,
+        -7.57
+      ],
+      "range_accuracy_points": 11.8,
+      "range_accuracy_points_ci": [
+        10.5,
+        13.0
+      ]
+    },
+    "Phase A: range output, ConvNeXt-S 384": {
+      "median_error_points": -6.67,
+      "median_error_points_ci": [
+        -7.4,
+        -5.78
+      ],
+      "range_accuracy_points": 10.0,
+      "range_accuracy_points_ci": [
+        8.9,
+        11.2
+      ]
+    },
+    "Phase B: ConvNeXt-S 384, 3.5x more photos": {
+      "median_error_points": -2.63,
+      "median_error_points_ci": [
+        -3.21,
+        -2.05
+      ],
+      "range_accuracy_points": 5.3,
+      "range_accuracy_points_ci": [
+        4.3,
+        6.3
+      ]
+    },
+    "Phase C first step: DINOv2 ViT-B at 224 px": {
+      "median_error_points": -0.62,
+      "median_error_points_ci": [
+        -1.1,
+        -0.28
+      ],
+      "range_accuracy_points": 1.3,
+      "range_accuracy_points_ci": [
+        0.5,
+        2.1
+      ]
+    }
+  }
+}

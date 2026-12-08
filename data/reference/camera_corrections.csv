@@ -1,0 +1,13 @@
+brand,model_regex,crop_factor,camera_type,note
+kodak,"^kodak dx4330",4.75,compact,"8-24mm = 38-114mm equiv (imaging-resource.com); sensor_db gave a 48mm wide end"
+kodak,"^kodak dx4530",4.75,compact,"8-24mm = 38-114mm equiv (imaging-resource.com)"
+kodak,"^kodak dx4900",4.795,compact,"7.3-14.6mm = 35-70mm equiv (Kodak user guide, dpreview)"
+kodak,"^kodak ls443",4.667,compact,"7.5mm = 35mm equiv (imaging-resource.com: 35-105mm)"
+fujifilm,"^finepix ?40i",4.138,compact,"EXIF 8.7mm = 36mm equiv (dpreview, Fuji manual: fixed 36mm)"
+fujifilm,"^mx-(2700|700)$",4.605,compact,"7.6mm = 35mm equiv (dcviews.com, Fuji MX-700 sheet)"
+ricoh,"^gr ii$",1.53,compact,"APS-C GR II, 18.3mm = 28mm equiv (ricoh-imaging); sensor_db key collided with GR Digital II"
+olympus,"^e-10$",3.933,compact,"fixed zoom lens; lensfun lists it with the SLRs"
+olympus,"^e-20",3.933,compact,"fixed zoom lens; lensfun lists it with the SLRs"
+sony,"^dsc-rx1$",1.0,compact,"fixed lens"
+leica,"^leica x1$",1.53,compact,"fixed lens"
+leica,"^leica x \(typ 113\)$",1.53,compact,"fixed lens"

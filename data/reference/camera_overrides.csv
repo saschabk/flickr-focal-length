@@ -1,0 +1,5 @@
+brand,model_regex,crop_factor,camera_type,note
+sony,"^dsc-(hx\d+v?|wx\d+|h\d+)$",5.6,compact,1/2.3in superzoom compacts
+canon,"powershot sx\d+ (hs|is)",5.6,compact,1/2.3in superzoom compacts
+nikon,"^coolpix (p\d{3}|p1000|b\d{3}|s\d{4})$",5.6,compact,1/2.3in compacts and bridge cameras
+panasonic,"^(dc|dmc)-(fz\d{2,3}|tz\d{1,2}|zs\d{1,2})$",5.6,compact,"1/2.3in compacts (1in FZ1000, TZ100, ZS100 excluded)"

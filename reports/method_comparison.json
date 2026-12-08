@@ -1,0 +1,387 @@
+{
+  "focal": {
+    "Always the training median": {
+      "median_error_pct": 61.5,
+      "median_error_pct_ci": [
+        61.5,
+        61.5
+      ],
+      "range_accuracy": 0.305,
+      "range_accuracy_ci": [
+        0.279,
+        0.329
+      ],
+      "within_one_range": 0.828,
+      "note": "always 'wide' gets 33.0% of ranges right"
+    },
+    "Frozen features, linear: CLIP ViT-L/14": {
+      "median_error_pct": 25.9,
+      "median_error_pct_ci": [
+        23.7,
+        28.3
+      ],
+      "range_accuracy": 0.555,
+      "range_accuracy_ci": [
+        0.536,
+        0.572
+      ],
+      "within_one_range": 0.928,
+      "validation_median_error_pct": 24.8
+    },
+    "Frozen features, MLP: CLIP ViT-L/14": {
+      "median_error_pct": 19.8,
+      "median_error_pct_ci": [
+        18.2,
+        21.4
+      ],
+      "range_accuracy": 0.61,
+      "range_accuracy_ci": [
+        0.592,
+        0.628
+      ],
+      "within_one_range": 0.965,
+      "validation_median_error_pct": 19.9
+    },
+    "Frozen features, linear: DINOv2 ViT-B/14": {
+      "median_error_pct": 27.9,
+      "median_error_pct_ci": [
+        25.9,
+        29.6
+      ],
+      "range_accuracy": 0.541,
+      "range_accuracy_ci": [
+        0.526,
+        0.557
+      ],
+      "within_one_range": 0.934,
+      "validation_median_error_pct": 26.0
+    },
+    "Frozen features, MLP: DINOv2 ViT-B/14": {
+      "median_error_pct": 20.8,
+      "median_error_pct_ci": [
+        19.5,
+        22.2
+      ],
+      "range_accuracy": 0.599,
+      "range_accuracy_ci": [
+        0.585,
+        0.617
+      ],
+      "within_one_range": 0.964,
+      "validation_median_error_pct": 20.7
+    },
+    "Frozen features, linear: CLIP + DINOv2": {
+      "median_error_pct": 21.3,
+      "median_error_pct_ci": [
+        19.8,
+        23.1
+      ],
+      "range_accuracy": 0.593,
+      "range_accuracy_ci": [
+        0.575,
+        0.611
+      ],
+      "within_one_range": 0.948,
+      "validation_median_error_pct": 21.4
+    },
+    "Frozen features, MLP: CLIP + DINOv2": {
+      "median_error_pct": 17.2,
+      "median_error_pct_ci": [
+        15.6,
+        18.6
+      ],
+      "range_accuracy": 0.645,
+      "range_accuracy_ci": [
+        0.629,
+        0.663
+      ],
+      "within_one_range": 0.976,
+      "validation_median_error_pct": 17.3
+    },
+    "Fine-tuned ConvNeXt-T 224, one number (27K photos)": {
+      "median_error_pct": 22.7,
+      "median_error_pct_ci": [
+        21.6,
+        24.1
+      ],
+      "range_accuracy": 0.583,
+      "range_accuracy_ci": [
+        0.57,
+        0.597
+      ],
+      "within_one_range": 0.959
+    },
+    "Fine-tuned ConvNeXt-S 384, Phase B (93K photos)": {
+      "median_error_pct": 14.3,
+      "median_error_pct_ci": [
+        13.0,
+        15.6
+      ],
+      "range_accuracy": 0.679,
+      "range_accuracy_ci": [
+        0.664,
+        0.694
+      ],
+      "within_one_range": 0.977
+    },
+    "Fine-tuned DINOv2 ViT-B, Phase C (86K photos)": {
+      "median_error_pct": 11.9,
+      "median_error_pct_ci": [
+        11.0,
+        12.9
+      ],
+      "range_accuracy": 0.731,
+      "range_accuracy_ci": [
+        0.717,
+        0.746
+      ],
+      "within_one_range": 0.985
+    }
+  },
+  "best_frozen_model": "Frozen features, MLP: CLIP + DINOv2",
+  "frozen_learning_curve_median_error_pct": {
+    "21,599": 19.8,
+    "43,198": 17.8,
+    "86,396": 17.2
+  },
+  "type": {
+    "CLIP zero-shot, content-only prompts": {
+      "raw_accuracy": 0.673,
+      "raw_accuracy_ci": [
+        0.628,
+        0.713
+      ],
+      "weighted_accuracy": 0.593,
+      "weighted_accuracy_ci": [
+        0.539,
+        0.662
+      ],
+      "raw_macro_f1": 0.626,
+      "weighted_macro_f1": 0.542,
+      "weighted_precision_recall": {
+        "portrait": [
+          0.65,
+          0.73
+        ],
+        "landscape": [
+          0.93,
+          0.46
+        ],
+        "mix": [
+          0.47,
+          0.19
+        ],
+        "other": [
+          0.48,
+          0.78
+        ]
+      }
+    },
+    "CLIP zero-shot, framing prompts (original)": {
+      "raw_accuracy": 0.475,
+      "raw_accuracy_ci": [
+        0.427,
+        0.538
+      ],
+      "weighted_accuracy": 0.475,
+      "weighted_accuracy_ci": [
+        0.41,
+        0.557
+      ],
+      "raw_macro_f1": 0.472,
+      "weighted_macro_f1": 0.417,
+      "weighted_precision_recall": {
+        "portrait": [
+          0.79,
+          0.39
+        ],
+        "landscape": [
+          0.94,
+          0.26
+        ],
+        "mix": [
+          0.4,
+          0.14
+        ],
+        "other": [
+          0.37,
+          0.91
+        ]
+      }
+    },
+    "Linear probe on CLIP's labels: CLIP ViT-L/14 features": {
+      "raw_accuracy": 0.671,
+      "raw_accuracy_ci": [
+        0.628,
+        0.711
+      ],
+      "weighted_accuracy": 0.593,
+      "weighted_accuracy_ci": [
+        0.537,
+        0.662
+      ],
+      "raw_macro_f1": 0.624,
+      "weighted_macro_f1": 0.546,
+      "weighted_precision_recall": {
+        "portrait": [
+          0.64,
+          0.72
+        ],
+        "landscape": [
+          0.9,
+          0.46
+        ],
+        "mix": [
+          0.52,
+          0.21
+        ],
+        "other": [
+          0.48,
+          0.78
+        ]
+      }
+    },
+    "Linear probe on CLIP's labels: DINOv2 ViT-B/14 features": {
+      "raw_accuracy": 0.693,
+      "raw_accuracy_ci": [
+        0.65,
+        0.731
+      ],
+      "weighted_accuracy": 0.649,
+      "weighted_accuracy_ci": [
+        0.594,
+        0.71
+      ],
+      "raw_macro_f1": 0.648,
+      "weighted_macro_f1": 0.613,
+      "weighted_precision_recall": {
+        "portrait": [
+          0.73,
+          0.77
+        ],
+        "landscape": [
+          0.93,
+          0.54
+        ],
+        "mix": [
+          0.41,
+          0.34
+        ],
+        "other": [
+          0.55,
+          0.8
+        ]
+      }
+    },
+    "Teacher (trained on my hand labels)": {
+      "raw_accuracy": 0.867,
+      "raw_accuracy_ci": [
+        0.829,
+        0.897
+      ],
+      "weighted_accuracy": 0.862,
+      "weighted_accuracy_ci": [
+        0.821,
+        0.901
+      ],
+      "raw_macro_f1": 0.838,
+      "weighted_macro_f1": 0.839,
+      "weighted_precision_recall": {
+        "portrait": [
+          0.86,
+          0.91
+        ],
+        "landscape": [
+          0.92,
+          0.91
+        ],
+        "mix": [
+          0.8,
+          0.61
+        ],
+        "other": [
+          0.84,
+          0.89
+        ]
+      }
+    },
+    "Type model (05_train, trained on the teacher's labels)": {
+      "raw_accuracy": 0.873,
+      "raw_accuracy_ci": [
+        0.828,
+        0.906
+      ],
+      "weighted_accuracy": 0.848,
+      "weighted_accuracy_ci": [
+        0.796,
+        0.892
+      ],
+      "raw_macro_f1": 0.843,
+      "weighted_macro_f1": 0.826,
+      "weighted_precision_recall": {
+        "portrait": [
+          0.91,
+          0.92
+        ],
+        "landscape": [
+          0.88,
+          0.9
+        ],
+        "mix": [
+          0.71,
+          0.65
+        ],
+        "other": [
+          0.82,
+          0.82
+        ]
+      }
+    }
+  },
+  "type_n": 505,
+  "type_n_photographers": 156,
+  "type_weighted_agreement_by_focal_range": {
+    "ultra-wide": {
+      "n": 21,
+      "CLIP_content_prompts": 0.45,
+      "CLIP_framing_prompts": 0.35,
+      "teacher": 0.95
+    },
+    "wide": {
+      "n": 180,
+      "CLIP_content_prompts": 0.52,
+      "CLIP_framing_prompts": 0.46,
+      "teacher": 0.85
+    },
+    "standard": {
+      "n": 147,
+      "CLIP_content_prompts": 0.57,
+      "CLIP_framing_prompts": 0.43,
+      "teacher": 0.85
+    },
+    "short tele": {
+      "n": 87,
+      "CLIP_content_prompts": 0.68,
+      "CLIP_framing_prompts": 0.49,
+      "teacher": 0.85
+    },
+    "telephoto": {
+      "n": 45,
+      "CLIP_content_prompts": 0.73,
+      "CLIP_framing_prompts": 0.5,
+      "teacher": 0.96
+    },
+    "super-tele": {
+      "n": 17,
+      "CLIP_content_prompts": 0.79,
+      "CLIP_framing_prompts": 0.7,
+      "teacher": 0.78
+    },
+    "unresolved": {
+      "n": 8,
+      "CLIP_content_prompts": 0.86,
+      "CLIP_framing_prompts": 0.86,
+      "teacher": 0.96
+    }
+  }
+}

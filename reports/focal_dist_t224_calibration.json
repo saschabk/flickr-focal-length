@@ -1,0 +1,24 @@
+{
+  "flip": true,
+  "temperature": 2.45,
+  "width_cuts": [
+    0.507,
+    0.617
+  ],
+  "val": {
+    "n": 10748,
+    "median_error_pct": 20.87,
+    "coverage_raw": 0.538,
+    "coverage_calibrated": 0.799,
+    "median_error_pct_by_confidence_third": [
+      8.52,
+      21.44,
+      40.44
+    ]
+  },
+  "test": {
+    "n": 10956,
+    "coverage_raw": 0.549,
+    "coverage_calibrated": 0.804
+  }
+}
