@@ -40,7 +40,10 @@ def rows(cfg) -> tuple[pd.DataFrame, pd.DataFrame]:
         t = t[t["uncropped"]]
     if cfg.get("exclude_phones"):
         t = t[t["camera_type"].ne("phone")]
-    return t[t["split"].eq("val")].reset_index(drop=True), t[t["split"].eq("test")].reset_index(drop=True)
+    va = t[t["split"].eq("val")]
+    if cfg.get("open_licenses"):  # a shareable model is calibrated on open-licensed photos only; its test photos are the usual ones
+        va = va[data.open_license(va)]
+    return va.reset_index(drop=True), t[t["split"].eq("test")].reset_index(drop=True)
 
 
 def soften(logp: np.ndarray, T: float) -> np.ndarray:

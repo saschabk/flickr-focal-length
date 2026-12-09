@@ -13,6 +13,15 @@ META_COLS = ["flickr_id", "owner", "person", "make", "model", "brand", "camera_t
              "phone_module", "focal_mm", "f35", "focal_bucket", "focal_bucket_name", "split"]
 # Label sources, lowest to highest priority. Each one overrides the ones before it.
 SOURCES = ["pseudo", "teacher", "vlm", "gold"]
+# Photo licenses that allow sharing a model trained on the photos: no NonCommercial and no NoDerivatives
+# clause, and not "All Rights Reserved". Models trained with --open-licenses use only these photos.
+OPEN_LICENSES = ("CC BY 2.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 4.0", "Public Domain Mark",
+                 "Public Domain Dedication (CC0)", "United States Government Work")
+
+
+def open_license(df: pd.DataFrame) -> pd.Series:
+    """True for photos whose license is in OPEN_LICENSES."""
+    return df["license"].isin(OPEN_LICENSES)
 
 
 def downloaded() -> pd.DataFrame:

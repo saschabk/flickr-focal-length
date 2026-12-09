@@ -41,7 +41,7 @@ Estimating a photo's focal length from its pixels, and testing whether the kind 
 
 ## Built with
 
-Python, PyTorch, timm (DINOv2, ConvNeXt), open_clip (CLIP ViT-L/14), scikit-learn, pandas, matplotlib and reportlab, on one NVIDIA RTX 3080 (10 GB).
+Python, PyTorch, timm (DINOv2, ConvNeXt), open_clip (CLIP ViT-L/14), scikit-learn, pandas, matplotlib, reportlab and Gradio, on one NVIDIA RTX 3080 (10 GB).
 
 ## Repository layout
 
@@ -49,6 +49,7 @@ Python, PyTorch, timm (DINOv2, ConvNeXt), open_clip (CLIP ViT-L/14), scikit-lear
 |---|---|
 | `src/flickrfocal/` | Library code: crop factors, data loading, models, labeling, plots |
 | `scripts/` | The pipeline, numbered in the order it was built (see Pipeline) |
+| `demo/` | Web demo (Gradio): upload a photo, get its focal length with an 80% range |
 | `notebooks/` | Exploratory data analysis with charts |
 | `reports/` | Report and two-page summary PDFs, figures, result files (JSON, CSV) and per-photo test and validation predictions |
 | `data/labels/` | My hand labels and the machine labels used for training |
@@ -87,7 +88,7 @@ python -m venv .venv
 
 ### Tests
 
-With the environment active, `python -m pytest` runs 57 tests in a few seconds, without photos, model weights or a GPU. They cover the crop-factor rules (with a regression test for the Coolpix bug), the six focal ranges and crop checks, the focal model's output distribution, the rule that type prompts never describe lens effects, and the hand-label split by photographer. GitHub Actions runs them on every push.
+With the environment active, `python -m pytest` runs 66 tests in a few seconds, without photos, model weights or a GPU. They cover the crop-factor rules (with a regression test for the Coolpix bug), the six focal ranges and crop checks, the focal model's output distribution and how one photo's estimate is read from it, the rule that type prompts never describe lens effects, the hand-label split by photographer and the open-licence filter. GitHub Actions runs them on every push.
 
 ### Data (not included in this repository)
 
@@ -103,6 +104,12 @@ Copy-Item $env:TEMP\lensfun\data\db\*.xml data\raw\lensfun\
 ```
 
 Newer copies of lensfun and the sensor database may resolve a few more cameras than the copies used here, so counts can differ slightly.
+
+## Demo
+
+`python demo/app.py` starts a small web app on this computer at http://127.0.0.1:7860. Upload a photo and it shows the estimated focal length, the 80% range, how sure the model is, the chance of each focal range and, when the photo's metadata has one, the focal length the camera recorded. The estimate comes from the pixels only. `--examples <folder>` adds clickable example photos.
+
+The demo uses a copy of the focal model trained the same way on only the 31,534 training photos whose licences allow sharing (CC BY, CC BY-SA and public domain), so that it can be published. On the same 10,294 test photos it is typically 12.9% off, against 12.2% for the main model (+0.7 points, 95% CI +0.2 to +1.3), and names the right range 71% of the time against 73%. Like the other weights it is not in this repository; the commands under Pipeline rebuild it in about an hour and a half on an RTX 3080.
 
 ## Pipeline
 
@@ -127,6 +134,8 @@ Newer copies of lensfun and the sensor database may resolve a few more cameras t
 | 8 | `python scripts/08_validate_f35.py` (optional, not run) | With your own `FLICKR_API_KEY`, fetch camera-written 35mm focal lengths + lens model for ~2K photos and report the conversion error. |
 | 16, 14 | `python scripts/16_collect_facts.py`, `report_charts.py`, `14_build_report.py` | Builds the report PDF. Counts and scores are read from the result files. |
 | 19 | `python scripts/19_build_summary.py` | Builds the two-page summary PDF from the same result files. |
+| 5, 13, 21 | `05_train.py ... --open-licenses`, `13_calibrate_focal.py --name focal_dino_open`, `21_compare_open_model.py` | Trains the same focal model on openly licensed photos only, so it can be published, and compares it with the main model on the same test photos with paired person-bootstrap intervals (`reports/open_model_comparison.json`). |
+| demo | `python demo/app.py` | Web demo of the open model on this computer (see Demo). |
 
 Commands behind the current models:
 
@@ -152,6 +161,11 @@ python scripts/16_collect_facts.py
 python scripts/report_charts.py
 python scripts/14_build_report.py
 python scripts/19_build_summary.py
+python scripts/05_train.py --task focal --head dist --arch vit_base_patch14_dinov2.lvd142m --img-size 224 --batch-size 48 --lr 1e-4 --epochs 6 --llrd 0.75 --clip 1.0 --gentle --no-test --open-licenses --name focal_dino224_open   (open model: openly licensed photos only)
+python scripts/05_train.py --task focal --head dist --arch vit_base_patch14_dinov2.lvd142m --img-size 392 --batch-size 16 --lr 3e-5 --epochs 3 --llrd 0.75 --clip 1.0 --gentle --no-test --open-licenses --init-from focal_dino224_open --name focal_dino_open
+python scripts/13_calibrate_focal.py --name focal_dino_open
+python scripts/21_compare_open_model.py
+python demo/app.py
 ```
 
 ## Labeling rules (CLIP prompts and my gold labels follow the same rules)

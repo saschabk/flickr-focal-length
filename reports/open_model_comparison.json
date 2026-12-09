@@ -1,0 +1,112 @@
+{
+  "test_photos": 10294,
+  "photographers": 1421,
+  "bootstrap_draws": 1000,
+  "open_model": {
+    "n_train": 31534,
+    "temperature": 1.7,
+    "licenses": [
+      "CC BY 2.0",
+      "CC BY 4.0",
+      "CC BY-SA 2.0",
+      "CC BY-SA 4.0",
+      "Public Domain Mark",
+      "Public Domain Dedication (CC0)",
+      "United States Government Work"
+    ]
+  },
+  "main": {
+    "median_error_pct": 12.18,
+    "median_error_pct_ci": [
+      11.3,
+      13.2
+    ],
+    "range_accuracy": 0.731,
+    "range_accuracy_ci": [
+      0.715,
+      0.747
+    ],
+    "interval_80_coverage": 0.813,
+    "within_25pct": 0.726
+  },
+  "open": {
+    "median_error_pct": 12.9,
+    "median_error_pct_ci": [
+      11.8,
+      14.0
+    ],
+    "range_accuracy": 0.71,
+    "range_accuracy_ci": [
+      0.695,
+      0.725
+    ],
+    "interval_80_coverage": 0.797,
+    "within_25pct": 0.712
+  },
+  "open_minus_main": {
+    "median_error_points": 0.72,
+    "median_error_points_ci": [
+      0.18,
+      1.34
+    ],
+    "range_accuracy_points": -2.1,
+    "range_accuracy_points_ci": [
+      -3.0,
+      -1.1
+    ]
+  },
+  "by_true_range": {
+    "ultra-wide": {
+      "n": 300,
+      "main_median_error_pct": 16.3,
+      "open_median_error_pct": 21.1,
+      "main_range_accuracy": 0.627,
+      "open_range_accuracy": 0.557
+    },
+    "wide": {
+      "n": 3459,
+      "main_median_error_pct": 6.1,
+      "open_median_error_pct": 5.9,
+      "main_range_accuracy": 0.769,
+      "open_range_accuracy": 0.775
+    },
+    "standard": {
+      "n": 3069,
+      "main_median_error_pct": 12.2,
+      "open_median_error_pct": 14.3,
+      "main_range_accuracy": 0.778,
+      "open_range_accuracy": 0.705
+    },
+    "short tele": {
+      "n": 2009,
+      "main_median_error_pct": 20.5,
+      "open_median_error_pct": 19.6,
+      "main_range_accuracy": 0.652,
+      "open_range_accuracy": 0.713
+    },
+    "telephoto": {
+      "n": 924,
+      "main_median_error_pct": 25.6,
+      "open_median_error_pct": 31.4,
+      "main_range_accuracy": 0.655,
+      "open_range_accuracy": 0.556
+    },
+    "super-tele": {
+      "n": 533,
+      "main_median_error_pct": 33.0,
+      "open_median_error_pct": 39.3,
+      "main_range_accuracy": 0.696,
+      "open_range_accuracy": 0.66
+    }
+  },
+  "on_open_licensed_test_photos": {
+    "focal_dino": {
+      "n": 3566,
+      "median_error_pct": 10.98
+    },
+    "focal_dino_open": {
+      "n": 3566,
+      "median_error_pct": 11.91
+    }
+  }
+}

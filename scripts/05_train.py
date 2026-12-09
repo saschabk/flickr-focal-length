@@ -87,6 +87,8 @@ def select(task: str, t: pd.DataFrame, args):
         t["y"] = t["focal_bucket"].astype(int)
         te, te_src = t[t["split"].eq("test")], "EXIF focal length (ground truth)"
     tr, va = t[t["split"].eq("train")], t[t["split"].eq("val")]
+    if args.open_licenses:  # a model that can be shared: train and choose epochs on open-licensed photos only;
+        tr, va = tr[data.open_license(tr)], va[data.open_license(va)]  # the test photos stay the same, for comparison
     if args.max_train:
         tr = tr.sample(min(len(tr), args.max_train), random_state=0)
     return tr, va, te, classes, te_src
@@ -198,6 +200,8 @@ def main() -> None:
                     "trained on smaller pictures (a Vision Transformer's position grid is resized to --img-size)")
     ap.add_argument("--no-test", action="store_true", help="experiments: report validation only, never touch the test split")
     ap.add_argument("--max-train", type=int, default=0, help="cap training rows (quick experiments)")
+    ap.add_argument("--open-licenses", action="store_true",
+                    help="train and validate only on photos whose license allows sharing the model (data.OPEN_LICENSES)")
     ap.add_argument("--workers", type=int, default=None,
                     help="image-loading processes (about 0.7 GB RAM each; default 6, or 2 with --gentle)")
     ap.add_argument("--gentle", action="store_true",
@@ -226,7 +230,8 @@ def main() -> None:
     saved = None
     if args.eval_only:  # rebuild exactly the saved model
         saved = torch.load(paths.MODELS / f"{name}.pt", map_location="cpu", weights_only=False)["config"]
-        for k in ("arch", "img_size", "exclude_phones", "all_aspects", "min_conf", "sigma", "rebalance", "soft_labels"):
+        for k in ("arch", "img_size", "exclude_phones", "all_aspects", "min_conf", "sigma", "rebalance", "soft_labels",
+                  "open_licenses"):
             if k in saved:
                 setattr(args, k, saved[k])
         kind = saved.get("head", "class")  # older checkpoints do not record it
@@ -329,7 +334,7 @@ def main() -> None:
                   head=args.head if args.task == "focal" else "class", n_outputs=n_out,
                   bin_centers_log2=(cen.tolist() if dist else None), sigma=args.sigma, rebalance=args.rebalance,
                   soft_labels=args.soft_labels, drop_path=args.drop_path, ema=args.ema, llrd=args.llrd, seed=args.seed,
-                  batch_size=args.batch_size, clip=args.clip, init_from=args.init_from)
+                  batch_size=args.batch_size, clip=args.clip, init_from=args.init_from, open_licenses=args.open_licenses)
     if args.task == "focal":  # P(focal bucket | image type) from the training split, for the type-prior baseline
         tt = tr[tr["type_label"].notna()]
         config["type_prior"] = {c: (np.bincount(tt.loc[tt["type_label"].eq(c), "y"], minlength=C) /

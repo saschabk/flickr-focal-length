@@ -25,3 +25,4 @@ data/reference/linked_accounts.csv
 .DS_Store
 Thumbs.db
 .ipynb_checkpoints/
+.claude/

@@ -15,3 +15,4 @@ open_clip_torch>=2.24
 tabulate  # pandas .to_markdown()
 ipykernel  # run notebooks/eda_results.ipynb in VS Code / Jupyter
 pytest>=8  # tests: python -m pytest
+gradio>=6  # the demo: python demo/app.py

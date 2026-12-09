@@ -131,6 +131,22 @@ def predict_probs(model: Net, cfg: dict, image_paths, device, batch_size: int = 
     return torch.cat(out).numpy() if out else None
 
 
+@torch.no_grad()
+def predict_image(model: Net, cfg: dict, im: Image.Image, device):
+    """-> (class probabilities, regression output or None) for one PIL image.
+
+    Averages with the mirror image if the model was calibrated that way (cfg["flip"]).
+    """
+    tf = build_transforms(cfg["task"], False, cfg["img_size"], cfg["mean"], cfg["std"])
+    x = tf(im).unsqueeze(0).to(device)
+    with torch.autocast("cuda", dtype=torch.bfloat16, enabled=str(device) == "cuda"):
+        logits, reg = model(x)
+        lp = logits.float().log_softmax(1)
+        if cfg.get("flip"):
+            lp = (lp + model(x.flip(3))[0].float().log_softmax(1)) / 2
+    return lp.softmax(1)[0].cpu().numpy(), (None if reg is None else float(reg[0]))
+
+
 def load_checkpoint(path: Path, device="cpu"):
     ck = torch.load(path, map_location=device, weights_only=False)
     cfg = ck["config"]
