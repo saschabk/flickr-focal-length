@@ -39,6 +39,7 @@ m, cl = G["model"], G["clip_zero_shot"]
 gd, ex = FX["gold"], FX["embedded_exif_check"]
 TO, TL = ST["type_only"]["all"], ST["type_by_lens"]
 LA = L("label_agreement.json")  # 20_label_agreement.py: blind second pass over hand-labeled photos
+OC = L("open_model_comparison.json")  # 21_compare_open_model.py: the shareable copy behind the demo
 eda = {(r["camera_type"], r["type_label"]): r for r in csv.DictReader(open(R / "eda_type_summary.csv", encoding="utf-8"))}
 PT, LS = eda[("ilc", "portrait")], eda[("ilc", "landscape")]
 
@@ -164,7 +165,7 @@ story.append(Paragraph(
     "I trained a model to estimate the focal length a photo was taken at from its pixels alone, and tested whether the kind of "
     "photo (portrait, landscape, a mix of the two, or something else) predicts the lens. The data: "
     f"{FX['downloaded']:,} Creative Commons Flickr photos taken between 2000 and 2025.", S["lede"]))
-story.append(Paragraph(f"{link(REPO, 'Code and results on GitHub')}   ·   {link(REPORT_URL, 'Full report (PDF, 29 pages)')}", S["links"]))
+story.append(Paragraph(f"{link(REPO, 'Code and results on GitHub')}   ·   {link(REPORT_URL, 'Full report (PDF, 30 pages)')}   ·   {link(REPO + '#demo', 'Demo')}", S["links"]))
 
 stats([
     (f"{C['median_error_pct']:.1f}%", "typical focal-length error (median)",
@@ -241,17 +242,17 @@ table([["Area", "In this project"],
                     "measured my own consistency"],
        ["Modeling", "Fine-tuned a vision transformer with a distribution output; teacher–student labeling; temperature calibration"],
        ["Evaluation", "Grouped splits by person, bootstrap intervals, a decision rule fixed in advance, results retested on new photographers"],
-       ["Communication", "A 29-page report written as a story, with every claim's uncertainty stated and weak results kept in"]],
+       ["Communication", "A 30-page report written as a story, with every claim's uncertainty stated and weak results kept in"]],
       [1.25, 6])
 
 H("What I would do next")
 B(["<b>Ask a second person to label</b> a few hundred photos, to test whether the type definitions hold for others.",
    "<b>Check the 35mm conversion</b> against camera-written values from the Flickr API (the script is written, not run yet).",
-   "<b>Retrain on the photos whose licenses allow sharing,</b> so the model can be published with an online demo that returns "
-   "the focal-length estimate and its 80% range."])
+   f"<b>Put the demo online.</b> A copy trained only on shareable photos ({OC['open']['median_error_pct']:.1f}% typical error, against "
+   f"{OC['main']['median_error_pct']:.1f}%) already runs locally; publishing it needs credits for their photographers."])
 story.append(Spacer(1, 6))
 P("<font color='#52514e'><b>Built with</b> Python, PyTorch, timm (DINOv2, ConvNeXt), open_clip (CLIP ViT-L/14), scikit-learn, "
-  "pandas, matplotlib and reportlab, on one NVIDIA RTX 3080 (10 GB).</font>")
+  "pandas, matplotlib, reportlab and Gradio, on one NVIDIA RTX 3080 (10 GB).</font>")
 
 Doc(OUT).build(story)
 print(f"wrote {OUT}")

@@ -4,7 +4,7 @@
 
 Estimating a photo's focal length from its pixels, and testing whether the kind of photo (portrait, landscape, a mix of the two, or something else) predicts the lens, on 133,213 Flickr photos.
 
-**[Two-page summary (PDF)](reports/Flickr_Focal_Length_Summary.pdf)** · **[Full report (PDF, 29 pages)](reports/Flickr_Focal_Length_Report.pdf)** · [Method history](reports/method_decision.md) · [Exploratory analysis notebook](notebooks/eda_results.ipynb)
+**[Two-page summary (PDF)](reports/Flickr_Focal_Length_Summary.pdf)** · **[Full report (PDF, 30 pages)](reports/Flickr_Focal_Length_Report.pdf)** · [Method history](reports/method_decision.md) · [Exploratory analysis notebook](notebooks/eda_results.ipynb)
 
 ## Findings
 
