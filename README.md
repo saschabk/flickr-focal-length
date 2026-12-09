@@ -109,6 +109,8 @@ Newer copies of lensfun and the sensor database may resolve a few more cameras t
 
 `python demo/app.py` starts a small web app on this computer at http://127.0.0.1:7860. Upload a photo and it shows the estimated focal length, the 80% range, how sure the model is, the chance of each focal range and, when the photo's metadata has one, the focal length the camera recorded. The estimate comes from the pixels only. `--examples <folder>` adds clickable example photos.
 
+![The demo: a photo of a city at sunset is estimated at about 52 mm (35mm-equivalent), 80% range 44 to 70 mm, confident](demo/demo.gif)
+
 The demo uses a copy of the focal model trained the same way on only the 31,534 training photos whose licences allow sharing (CC BY, CC BY-SA and public domain), so that it can be published. On the same 10,294 test photos it is typically 12.9% off, against 12.2% for the main model (+0.7 points, 95% CI +0.2 to +1.3), and names the right range 71% of the time against 73%. Like the other weights it is not in this repository; the commands under Pipeline rebuild it in about an hour and a half on an RTX 3080.
 
 ## Pipeline
@@ -208,6 +210,6 @@ Label by **subject and intent**. Ignore framing, crop, background blur and how w
 
 - **Code and my hand labels:** MIT, see `LICENSE`.
 - **FlickrExif metadata:** CC BY 4.0. Cite Ramos et al., ICCV 2025. Not included; see Setup.
-- **Photos:** not included. Each keeps its own Creative Commons license (recorded in `data/processed/downloads.csv` when you download them). Some are non-commercial or no-derivatives, so neither the photos nor the model weights trained on them are published here.
+- **Photos:** not included (the photo in the demo GIF is not from the dataset). Each keeps its own Creative Commons license (recorded in `data/processed/downloads.csv` when you download them). Some are non-commercial or no-derivatives, so neither the photos nor the model weights trained on them are published here.
 - **lensfun** database: CC BY-SA 3.0. **openMVG** sensor database: see its repository. Neither is included.
 - **Left out for privacy:** `data/reference/linked_accounts.csv`, which records which Flickr accounts belong to the same person. Step 15 rebuilds it locally.
