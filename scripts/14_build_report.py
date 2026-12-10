@@ -274,6 +274,13 @@ OV = load("focal_dino_overfitting.json")
 SC = load("focal_step_comparison.json")             # 18_compare_steps.py
 LA = load("label_agreement.json")                   # 20_label_agreement.py: blind second pass over 100 hand labels
 OC = load("open_model_comparison.json")             # 21_compare_open_model.py: the shareable copy (5.5)
+BC = load("browser_model_check.json")               # 22_publish_hf.py --check: its 8-bit copy for browsers (5.5)
+SPACE, MODEL_PAGE = "https://huggingface.co/spaces/saschabk/flickr-focal-length", "https://huggingface.co/saschabk/flickr-focal-length"
+
+
+def link(url, text):
+    return f'<a href="{url}" color="#2a78d6">{text}</a>'
+
 OM, OO, OD, BT = OC["main"], OC["open"], OC["open_minus_main"], OC["by_true_range"]
 la_changed = sum(c["n"] for c in LA["changed"])
 la_mix = sum(c["n"] for c in LA["changed"] if "mix" in (c["first"], c["second"]))
@@ -323,8 +330,8 @@ st.setStyle(TableStyle([("LINEABOVE", (0, 0), (-1, 0), 2, ACCENT), ("TOPPADDING"
                         ("VALIGN", (0, 0), (-1, -1), "TOP")]))
 story.append(st)
 story.append(Spacer(1, 16 * mm))
-story.append(Paragraph("Project report - 9 December 2026 edition: adds a blind second labeling pass (3.5) and a shareable copy of the model with a "
-                       "local demo (5.5). The main models and results are unchanged since 2 December; the report was reorganised around one question "
+story.append(Paragraph("Project report - 10 December 2026 edition: adds a blind second labeling pass (3.5) and a shareable copy of the model with an "
+                       "online demo (5.5). The main models and results are unchanged since 2 December; the report was reorganised around one question "
                        "on 3 December (6.3)<br/>"
                        "Data: FlickrExif (Ramos et al., ICCV 2025), Creative Commons-licensed Flickr photos, "
                        "2000-2025", S["stat_l"]))
@@ -362,7 +369,7 @@ tbl([["Chapter", "Question", "Answer"],
       f"Yes. Typical error fell from {b0['median_error_pct']:.1f}% (first version) to {bC['median_error_pct']:.1f}%; always guessing the median gives {bench[CONST]['median_error_pct']:.0f}%."],
      ["5. When to believe it", "How far can you trust one answer?",
       f"The model's own confidence is a good guide: {bC['median_error_pct_confident_half']:.1f}% typical error on its confident half of photos, {bC['median_error_pct_unsure_half']:.1f}% on the rest. "
-      f"Super-telephoto is the weak spot ({by_r['super-tele']:.0f}%). A copy trained only on shareable photos runs a local demo "
+      f"Super-telephoto is the weak spot ({by_r['super-tele']:.0f}%). A copy trained only on shareable photos runs an online demo "
       f"({OO['median_error_pct']:.1f}% typical error)."],
      ["6. What went wrong", "What did checking the work change?",
       "Mislabelled cameras, people with several accounts and cropped photos were found and fixed, and some earlier claims did not survive retesting."]],
@@ -810,13 +817,22 @@ P(f"The loss is not spread evenly. Telephoto and super-telephoto photos are typi
   f"photos do about as well or better: the copy names the short-telephoto range {sw['open_range_accuracy']:.0%} of the time against "
   f"{sw['main_range_accuracy']:.0%}. These per-range numbers carry no intervals. On the {OL['focal_dino']['n']:,} test photos that are themselves "
   f"openly licensed the gap is similar ({OL['focal_dino_open']['median_error_pct']:.1f}% against {OL['focal_dino']['median_error_pct']:.1f}%).")
-P("The copy runs in a small web app on my computer (demo/app.py, built with Gradio). Upload a photo and it shows the estimate, the 80% range, the "
+P(f"The copy runs in a small web app, online at {link(SPACE, 'huggingface.co/spaces/saschabk/flickr-focal-length')} and on my "
+  "computer (demo/app.py, built with Gradio). Online, the model runs in the visitor's browser, so photos never leave their device. Upload a photo and it shows the estimate, the 80% range, the "
   "confidence word from 5.2, the chance of each focal range and, when the photo's metadata holds one, the focal length the camera recorded and how "
   "far the estimate is from it. Like every number in this report, the estimate comes from the pixels only.")
 fig("demo_screenshot.png", "The demo on a photo that is not from the dataset: about 52 mm (35mm-equivalent), 80% range 44-70 mm, confident.",
     width=FRAME_W * 0.6)
-P("Neither the copy nor the demo is online yet. Publishing them means crediting the photographers whose photos trained the copy and sharing its "
-  "weights under CC BY-SA, in case they count as derived from the CC BY-SA photos (7.3).")
+P(f"The weights are published at {link(MODEL_PAGE, 'huggingface.co/saschabk/flickr-focal-length')} under CC BY-SA, in case they count as "
+  "derived from the CC BY-SA photos, with a list crediting every photo the copy learned from or was calibrated on: its title, the "
+  "photographer's Flickr account, the photo's page and its license.")
+P("For the browser, the copy is stored with 8-bit weights, a 90 MB download instead of 345 MB. My first version also rounded the values "
+  "passed between layers to 8 bits. It was faster, but it moved one example photo's estimate from 66 to 55 mm, because a few of those "
+  "values are far larger than the rest. Rounding only the weights keeps the answers: "
+  f"on {BC['photos']} random test photos the browser copy's estimates were typically {BC['estimate_gap_pct']['median']:.1f}% from "
+  f"the full model's, it named the same focal range for {BC['same_range']:.1%} of them, and its typical error was "
+  f"{BC['median_error_pct']['browser']:.2f}% against {BC['median_error_pct']['full']:.2f}%. On 21 photos, including a sideways phone "
+  "photo, a PNG and a 24-megapixel image, the page in a browser gave the same estimates as the Python code to 0.01 mm.")
 story.append(CondPageBreak(115 * mm))
 
 # ================================================================== 6. WHAT WENT WRONG
@@ -908,8 +924,6 @@ B(["<b>Ask a second person to label</b> a few hundred of the same photos, to tes
    "photos whose camera data is contradicted.",
    "<b>Replace the 26 mm assumption</b> for non-Apple phones with each model's published equivalent.",
    "<b>Add more data</b>: about 150K more photos with focal lengths are available.",
-   "<b>Put the demo online</b>, for example as a Hugging Face Space, with the shareable copy's weights, a credit list for the photographers "
-   "whose photos trained it, and example photos that are free to show (5.5).",
    RV["next_step_ensemble"],
    "<b>If naming short-telephoto photos or wide portraits matters most</b>, the 224 px model is still saved (models/focal_dino224.pt); on photos overall the 392 px model is better."])
 story.append(CondPageBreak(115 * mm))
@@ -960,7 +974,8 @@ tbl([["Step", "Script", "What it does"],
      ["6", "06_eda.py + notebooks/eda_results.ipynb", "The exploratory analysis, charts and tables (chapter 1)"],
      ["7", "07_predict.py", "Run both final models on any photo"],
      ["21", "21_compare_open_model.py", "Compare the shareable copy with the main model on the same test photos (5.5)"],
-     ["-", "demo/app.py", "Local web demo of the shareable copy (5.5)"],
+     ["-", "demo/web, demo/app.py", "The demo of the shareable copy: online in the browser, or on this computer (5.5)"],
+     ["22", "22_publish_hf.py", "Publish the shareable copy (weights, credits, an 8-bit copy for browsers) and the demo (5.5)"],
      ["15", "15_find_linked_accounts.py", "Find accounts that belong to the same person, so they cannot straddle the splits"],
      ["8, 10", "08_validate_f35.py, 10_vlm_label.py", "Optional, not run: crop-factor validation via the Flickr API; vision-language-model labeling"],
      ["16, 14", "16_collect_facts.py, report_charts.py, 14_build_report.py", "Collect the counts; build this report"],
@@ -1089,7 +1104,7 @@ tbl([["Stage", "Photos", "What happened"],
      ["Focal at 392 px", f"{FX['downloaded']:,}", "Phase C model trained on at 392 px; adopted by the rule set beforehand (4.2)"],
      ["Report reorganised", "-", "Around one question; every group retested on two sets of photos (6.3)"],
      ["Blind second labeling pass", f"{LA['compared']} labeled", f"Same type {LA['agreement']:.0%} of the time a week later (3.5)"],
-     ["Shareable copy and demo", f"{OC['open_model']['n_train']:,}", "Focal model retrained on openly licensed photos only; local web demo (5.5)"]],
+     ["Shareable copy and demo", f"{OC['open_model']['n_train']:,}", "Focal model retrained on openly licensed photos only; demo online, running in the browser (5.5)"]],
     [1.6, 1.1, 5.3])
 H("D.2 Compute and software", 1)
 P("Everything ran on one desktop: an NVIDIA RTX 3080 (10 GB), 32 GB RAM, Windows 10, Python 3.10, PyTorch with "

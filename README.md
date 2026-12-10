@@ -4,7 +4,7 @@
 
 Estimating a photo's focal length from its pixels, and testing whether the kind of photo (portrait, landscape, a mix of the two, or something else) predicts the lens, on 133,213 Flickr photos.
 
-**[Two-page summary (PDF)](reports/Flickr_Focal_Length_Summary.pdf)** · **[Full report (PDF, 30 pages)](reports/Flickr_Focal_Length_Report.pdf)** · [Method history](reports/method_decision.md) · [Exploratory analysis notebook](notebooks/eda_results.ipynb)
+**[Live demo](https://huggingface.co/spaces/saschabk/flickr-focal-length)** · **[Two-page summary (PDF)](reports/Flickr_Focal_Length_Summary.pdf)** · **[Full report (PDF, 30 pages)](reports/Flickr_Focal_Length_Report.pdf)** · [Method history](reports/method_decision.md) · [Exploratory analysis notebook](notebooks/eda_results.ipynb)
 
 ## Findings
 
@@ -41,7 +41,7 @@ Estimating a photo's focal length from its pixels, and testing whether the kind 
 
 ## Built with
 
-Python, PyTorch, timm (DINOv2, ConvNeXt), open_clip (CLIP ViT-L/14), scikit-learn, pandas, matplotlib, reportlab and Gradio, on one NVIDIA RTX 3080 (10 GB).
+Python, PyTorch, timm (DINOv2, ConvNeXt), open_clip (CLIP ViT-L/14), scikit-learn, pandas, matplotlib, reportlab, Gradio and ONNX Runtime Web, on one NVIDIA RTX 3080 (10 GB).
 
 ## Repository layout
 
@@ -49,7 +49,7 @@ Python, PyTorch, timm (DINOv2, ConvNeXt), open_clip (CLIP ViT-L/14), scikit-lear
 |---|---|
 | `src/flickrfocal/` | Library code: crop factors, data loading, models, labeling, plots |
 | `scripts/` | The pipeline, numbered in the order it was built (see Pipeline) |
-| `demo/` | Web demo (Gradio): upload a photo, get its focal length with an 80% range |
+| `demo/` | Web demo: upload a photo, get its focal length with an 80% range. `web/` is the online version, which runs the model in the browser; `app.py` runs it on this computer (Gradio); `examples/` holds two photos that are not from the dataset |
 | `notebooks/` | Exploratory data analysis with charts |
 | `reports/` | Report and two-page summary PDFs, figures, result files (JSON, CSV) and per-photo test and validation predictions |
 | `data/labels/` | My hand labels and the machine labels used for training |
@@ -107,11 +107,11 @@ Newer copies of lensfun and the sensor database may resolve a few more cameras t
 
 ## Demo
 
-`python demo/app.py` starts a small web app on this computer at http://127.0.0.1:7860. Upload a photo and it shows the estimated focal length, the 80% range, how sure the model is, the chance of each focal range and, when the photo's metadata has one, the focal length the camera recorded. The estimate comes from the pixels only. `--examples <folder>` adds clickable example photos.
+**[Try it online](https://huggingface.co/spaces/saschabk/flickr-focal-length).** The page runs the model in your browser, so your photo never leaves your device: it downloads a compressed copy of the model once (90 MB) and runs it on the graphics card where the browser allows (a tenth of a second per photo on an RTX 3080), otherwise on the processor (about 11 seconds on the same computer). `python demo/app.py` starts the same demo on this computer at http://127.0.0.1:7860. Upload a photo and it shows the estimated focal length, the 80% range, how sure the model is, the chance of each focal range and, when the photo's metadata has one, the focal length the camera recorded. The estimate comes from the pixels only. `--examples <folder>` adds clickable example photos.
 
 ![The demo: a photo of a city at sunset is estimated at about 52 mm (35mm-equivalent), 80% range 44 to 70 mm, confident](demo/demo.gif)
 
-The demo uses a copy of the focal model trained the same way on only the 31,534 training photos whose licences allow sharing (CC BY, CC BY-SA and public domain), so that it can be published. On the same 10,294 test photos it is typically 12.9% off, against 12.2% for the main model (+0.7 points, 95% CI +0.2 to +1.3), and names the right range 71% of the time against 73%. Like the other weights it is not in this repository; the commands under Pipeline rebuild it in about an hour and a half on an RTX 3080.
+The demo uses a copy of the focal model trained the same way on only the 31,534 training photos whose licences allow sharing (CC BY, CC BY-SA and public domain), so that it can be published. On the same 10,294 test photos it is typically 12.9% off, against 12.2% for the main model (+0.7 points, 95% CI +0.2 to +1.3), and names the right range 71% of the time against 73%. Its weights are on [Hugging Face](https://huggingface.co/saschabk/flickr-focal-length), with credits for every photo it learned from, not in this repository; the commands under Pipeline rebuild it in about an hour and a half on an RTX 3080, and step 22 publishes it. The online page uses a copy whose weights are stored in 8 bits: on 500 test photos its estimates were typically 0.2% from the full model's, and it named the same focal range for 99.8% of them.
 
 ## Pipeline
 
@@ -138,6 +138,7 @@ The demo uses a copy of the focal model trained the same way on only the 31,534 
 | 19 | `python scripts/19_build_summary.py` | Builds the two-page summary PDF from the same result files. |
 | 5, 13, 21 | `05_train.py ... --open-licenses`, `13_calibrate_focal.py --name focal_dino_open`, `21_compare_open_model.py` | Trains the same focal model on openly licensed photos only, so it can be published, and compares it with the main model on the same test photos with paired person-bootstrap intervals (`reports/open_model_comparison.json`). |
 | demo | `python demo/app.py` | Web demo of the open model on this computer (see Demo). |
+| 22 | `python scripts/22_publish_hf.py --check 500 --upload` | Publishes the open model (weights, model card, photo credits and an 8-bit copy for browsers) and the online demo on Hugging Face; `--check` first compares the 8-bit copy with the full model on 500 test photos. Log in first with `hf auth login`. |
 
 Commands behind the current models:
 
@@ -168,6 +169,7 @@ python scripts/05_train.py --task focal --head dist --arch vit_base_patch14_dino
 python scripts/13_calibrate_focal.py --name focal_dino_open
 python scripts/21_compare_open_model.py
 python demo/app.py
+python scripts/22_publish_hf.py --check 500 --upload   (after: hf auth login)
 ```
 
 ## Labeling rules (CLIP prompts and my gold labels follow the same rules)
@@ -210,6 +212,7 @@ Label by **subject and intent**. Ignore framing, crop, background blur and how w
 
 - **Code and my hand labels:** MIT, see `LICENSE`.
 - **FlickrExif metadata:** CC BY 4.0. Cite Ramos et al., ICCV 2025. Not included; see Setup.
-- **Photos:** not included (the photo in the demo GIF is not from the dataset). Each keeps its own Creative Commons license (recorded in `data/processed/downloads.csv` when you download them). Some are non-commercial or no-derivatives, so neither the photos nor the model weights trained on them are published here.
+- **Photos:** not included (the photos in `demo/` are not from the dataset). Each keeps its own Creative Commons license (recorded in `data/processed/downloads.csv` when you download them). Some are non-commercial or no-derivatives, so neither the photos nor the main model's weights are published here.
+- **Shareable model:** its weights are on [Hugging Face](https://huggingface.co/saschabk/flickr-focal-length) under CC BY-SA 4.0. It learned only from CC BY, CC BY-SA and public-domain photos, and `credits.csv` there lists every one with its photographer and license.
 - **lensfun** database: CC BY-SA 3.0. **openMVG** sensor database: see its repository. Neither is included.
 - **Left out for privacy:** `data/reference/linked_accounts.csv`, which records which Flickr accounts belong to the same person. Step 15 rebuilds it locally.

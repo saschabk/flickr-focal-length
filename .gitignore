@@ -26,3 +26,4 @@ data/reference/linked_accounts.csv
 Thumbs.db
 .ipynb_checkpoints/
 .claude/
+release/

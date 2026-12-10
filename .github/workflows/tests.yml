@@ -18,7 +18,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install numpy pandas scikit-learn pillow pytest
+          pip install numpy pandas scikit-learn pillow pytest onnx onnxruntime
           pip install -e . --no-deps
       - name: Run tests
         run: python -m pytest -q

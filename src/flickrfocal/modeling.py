@@ -147,10 +147,28 @@ def predict_image(model: Net, cfg: dict, im: Image.Image, device):
     return lp.softmax(1)[0].cpu().numpy(), (None if reg is None else float(reg[0]))
 
 
+def _net_for(cfg: dict) -> Net:
+    return Net(cfg["arch"], cfg.get("n_outputs") or len(cfg["classes"]), regression=cfg.get("regression", False),
+               pretrained=False, img_size=cfg.get("img_size"))
+
+
 def load_checkpoint(path: Path, device="cpu"):
     ck = torch.load(path, map_location=device, weights_only=False)
     cfg = ck["config"]
-    model = Net(cfg["arch"], cfg.get("n_outputs") or len(cfg["classes"]), regression=cfg.get("regression", False),
-                pretrained=False, img_size=cfg.get("img_size"))
+    model = _net_for(cfg)
     model.load_state_dict(ck["state_dict"])
+    return model.to(device).eval(), cfg
+
+
+def load_model(path, device="cpu"):
+    """A .pt checkpoint, or a folder holding config.json + model.safetensors (the published format, scripts/22)."""
+    path = Path(path)
+    if not path.is_dir():
+        return load_checkpoint(path, device)
+    import json
+
+    from safetensors.torch import load_file
+    cfg = json.loads((path / "config.json").read_text(encoding="utf-8"))
+    model = _net_for(cfg)
+    model.load_state_dict(load_file(str(path / "model.safetensors")))
     return model.to(device).eval(), cfg

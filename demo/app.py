@@ -2,11 +2,13 @@
 
 Uses the open model (models/focal_dino_open.pt), trained only on Flickr photos whose licences
 allow sharing (CC BY, CC BY-SA, public domain), so it can be published. It runs on this computer
-and listens only on 127.0.0.1; no share link is made.
+and listens only on 127.0.0.1; no share link is made. The online version of this demo is demo/web, which
+runs the model in the visitor's browser; scripts/22_publish_hf.py publishes it with the weights.
 
 Run:  python demo/app.py                        then open http://127.0.0.1:7860
       python demo/app.py --examples some/folder  (photos in the folder become clickable examples)
       python demo/app.py --model models/focal_dino.pt
+      python demo/app.py --model release/model       (a folder with config.json + model.safetensors)
 """
 import os
 
@@ -25,7 +27,7 @@ from matplotlib.ticker import FixedLocator, NullFormatter, NullLocator  # noqa: 
 from flickrfocal import paths, viz  # noqa: E402
 from flickrfocal.estimate import FocalEstimate, error_pct, estimate, exif_focal  # noqa: E402
 from flickrfocal.focal import BUCKET_LABELS, FOCAL_BUCKETS, is_standard_aspect  # noqa: E402
-from flickrfocal.modeling import load_checkpoint, open_upright, predict_image  # noqa: E402
+from flickrfocal.modeling import load_model, open_upright, predict_image  # noqa: E402
 
 IMAGE_TYPES = (".jpg", ".jpeg", ".png", ".webp")
 RANGE_NAMES = ["Ultra-wide", "Wide", "Standard", "Short tele", "Telephoto", "Super-tele"]
@@ -39,6 +41,7 @@ LIGHT_MODE = """() => {
   }
 }"""
 CSS = ".caption p { font-size: 0.85em; color: #52514e; margin-top: -0.5em; }"
+REPO = "https://github.com/saschabk/flickr-focal-length"
 
 
 def chart(e: FocalEstimate, camera_mm: float | None) -> Figure:
@@ -131,9 +134,11 @@ def build(model, cfg, device, examples: list[str], stats: dict | None) -> gr.Blo
                   f"{stats['range_accuracy']:.0%} of the time, and its 80% range held the true value "
                   f"{stats['interval_80_coverage']:.0%} of the time.")
     about += ("\n\nIt does worst on very long lenses and on photos that were cropped or digitally zoomed, which look "
-              "longer than the focal length the camera recorded. Uploaded photos are only used for the estimate.")
+              "longer than the focal length the camera recorded.\n\nUploaded photos are only used for the estimate "
+              "and are deleted from the server within 20 minutes. Code, report and how the model was trained: "
+              f"[github.com/saschabk/flickr-focal-length]({REPO}).")
 
-    with gr.Blocks(title="How long was the lens?", delete_cache=(3600, 3600)) as demo:
+    with gr.Blocks(title="How long was the lens?", delete_cache=(600, 600)) as demo:  # uploads gone within 20 min
         gr.Markdown(intro)
         with gr.Row():
             with gr.Column(scale=5):
@@ -157,17 +162,20 @@ def build(model, cfg, device, examples: list[str], stats: dict | None) -> gr.Blo
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default=str(paths.MODELS / "focal_dino_open.pt"))
+    ap.add_argument("--model", default=str(paths.MODELS / "focal_dino_open.pt"),
+                    help="a .pt checkpoint, or a folder with config.json + model.safetensors")
+    ap.add_argument("--stats", default=str(paths.REPORTS / "open_model_comparison.json"),
+                    help="test results shown under 'About the model' (scripts/21), if the file exists")
     ap.add_argument("--examples", help="folder of photos to show as clickable examples")
     ap.add_argument("--port", type=int, default=7860)
     args = ap.parse_args()
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    model, cfg = load_checkpoint(Path(args.model), device)
+    model, cfg = load_model(args.model, device)
     if cfg.get("head") != "dist":
         raise SystemExit("The demo needs a range model (trained with --head dist and calibrated by step 13).")
     examples = sorted(str(p) for p in Path(args.examples).iterdir()
                       if p.suffix.lower() in IMAGE_TYPES) if args.examples else []
-    stats_file = paths.REPORTS / "open_model_comparison.json"
+    stats_file = Path(args.stats)
     stats = None
     if stats_file.exists():
         s = json.loads(stats_file.read_text())
@@ -175,8 +183,10 @@ def main() -> None:
                  "test_photos": s["test_photos"], "photographers": s["photographers"]}
     theme = gr.themes.Default(primary_hue="blue", font=["Segoe UI", "system-ui", "sans-serif"],
                               font_mono=["Consolas", "ui-monospace", "monospace"])
+    # A Hugging Face Space sets GRADIO_SERVER_NAME=0.0.0.0; run locally, the demo listens on this computer only.
     build(model, cfg, device, examples, stats).launch(
-        server_name="127.0.0.1", server_port=args.port, share=False, theme=theme, js=LIGHT_MODE, css=CSS,
+        server_name=os.environ.get("GRADIO_SERVER_NAME", "127.0.0.1"), server_port=args.port, share=False,
+        theme=theme, js=LIGHT_MODE, css=CSS,
         allowed_paths=[args.examples] if args.examples else None)
 
 

@@ -1,0 +1,27 @@
+{
+  "photos": 500,
+  "median_error_pct": {
+    "full": 13.49,
+    "browser": 13.46
+  },
+  "range_accuracy": {
+    "full": 0.708,
+    "browser": 0.71
+  },
+  "interval_80_coverage": {
+    "full": 0.786,
+    "browser": 0.788
+  },
+  "browser_minus_full_error_points": -0.03,
+  "browser_minus_full_error_points_ci95": [
+    -0.58,
+    0.4
+  ],
+  "estimate_gap_pct": {
+    "median": 0.21,
+    "p90": 0.91,
+    "max": 8.7
+  },
+  "same_range": 0.998,
+  "same_confidence": 0.986
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long was the lens?</title>
+<meta name="description" content="Estimate the focal length a photo was taken at from its pixels alone. The model runs in your browser; your photo never leaves your device.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>How long was the lens?</h1>
+  <p class="lede">Upload a photo and a neural network estimates the focal length it was taken at, from the pixels alone
+    (it doesn't read the photo's metadata). The answer is in 35mm-equivalent millimetres, the usual way to compare
+    lenses across cameras: about 24 mm is wide, 50 mm normal, 200 mm telephoto.</p>
+  <p class="status" id="status" role="status">Loading the model…</p>
+
+  <div class="grid">
+    <section class="left">
+      <label class="drop" id="drop" tabindex="0" aria-label="Choose a photo">
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <img id="preview" alt="Your photo" hidden>
+        <span class="hint" id="hint">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Drop a photo here, paste one, or <u>choose a file</u>
+        </span>
+      </label>
+      <div class="examples">
+        <div class="small">Examples</div>
+        <div id="examples" class="thumbs"></div>
+      </div>
+    </section>
+
+    <section class="right" aria-live="polite">
+      <div id="result" class="result"><p class="muted">Your estimate will appear here.</p></div>
+      <div id="chart" class="chart"></div>
+      <p class="caption" id="caption" hidden>How likely each focal length is. Darker blue: the 80% range.</p>
+      <div id="ranges" class="ranges" hidden></div>
+    </section>
+  </div>
+
+  <details class="about">
+    <summary>About the model</summary>
+    <div id="about"></div>
+  </details>
+
+  <footer id="footer">Your photo never leaves your device: the model runs in your browser.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

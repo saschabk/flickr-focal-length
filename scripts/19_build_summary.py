@@ -27,6 +27,7 @@ OUT = R / "Flickr_Focal_Length_Summary.pdf"
 TITLE = "Can a photo tell you what lens took it?"
 REPO = "https://github.com/saschabk/flickr-focal-length"
 REPORT_URL = REPO + "/blob/main/reports/Flickr_Focal_Length_Report.pdf"
+SPACE = "https://huggingface.co/spaces/saschabk/flickr-focal-length"
 
 # ------------------------------------------------------------------ numbers (same sources as the README)
 L = lambda n: json.loads((R / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -165,7 +166,7 @@ story.append(Paragraph(
     "I trained a model to estimate the focal length a photo was taken at from its pixels alone, and tested whether the kind of "
     "photo (portrait, landscape, a mix of the two, or something else) predicts the lens. The data: "
     f"{FX['downloaded']:,} Creative Commons Flickr photos taken between 2000 and 2025.", S["lede"]))
-story.append(Paragraph(f"{link(REPO, 'Code and results on GitHub')}   ·   {link(REPORT_URL, 'Full report (PDF, 30 pages)')}   ·   {link(REPO + '#demo', 'Demo')}", S["links"]))
+story.append(Paragraph(f"{link(REPO, 'Code and results on GitHub')}   ·   {link(REPORT_URL, 'Full report (PDF, 30 pages)')}   ·   {link(SPACE, 'Try the demo')}", S["links"]))
 
 stats([
     (f"{C['median_error_pct']:.1f}%", "typical focal-length error (median)",
@@ -242,17 +243,17 @@ table([["Area", "In this project"],
                     "measured my own consistency"],
        ["Modeling", "Fine-tuned a vision transformer with a distribution output; teacher–student labeling; temperature calibration"],
        ["Evaluation", "Grouped splits by person, bootstrap intervals, a decision rule fixed in advance, results retested on new photographers"],
-       ["Communication", "A 30-page report written as a story, with every claim's uncertainty stated and weak results kept in"]],
+       ["Communication", "A 30-page report told as a story, uncertainty stated and weak results kept in; a public demo that runs in the browser"]],
       [1.25, 6])
 
 H("What I would do next")
 B(["<b>Ask a second person to label</b> a few hundred photos, to test whether the type definitions hold for others.",
    "<b>Check the 35mm conversion</b> against camera-written values from the Flickr API (the script is written, not run yet).",
-   f"<b>Put the demo online.</b> A copy trained only on shareable photos ({OC['open']['median_error_pct']:.1f}% typical error, against "
-   f"{OC['main']['median_error_pct']:.1f}%) already runs locally; publishing it needs credits for their photographers."])
+   "<b>Add more data:</b> about 150K more photos with focal lengths are available, which would help most where photos are scarce, "
+   "such as long lenses."])
 story.append(Spacer(1, 6))
 P("<font color='#52514e'><b>Built with</b> Python, PyTorch, timm (DINOv2, ConvNeXt), open_clip (CLIP ViT-L/14), scikit-learn, "
-  "pandas, matplotlib, reportlab and Gradio, on one NVIDIA RTX 3080 (10 GB).</font>")
+  "pandas, matplotlib, reportlab, Gradio and ONNX Runtime Web, on one NVIDIA RTX 3080 (10 GB).</font>")
 
 Doc(OUT).build(story)
 print(f"wrote {OUT}")

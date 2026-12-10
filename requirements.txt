@@ -16,3 +16,5 @@ tabulate  # pandas .to_markdown()
 ipykernel  # run notebooks/eda_results.ipynb in VS Code / Jupyter
 pytest>=8  # tests: python -m pytest
 gradio>=6  # the demo: python demo/app.py
+onnx>=1.17  # the browser copy of the model: scripts/22_publish_hf.py
+onnxruntime>=1.20

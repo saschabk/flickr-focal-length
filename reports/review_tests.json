@@ -205,7 +205,8 @@
   "python scripts/05_train.py --task focal --head dist --arch vit_base_patch14_dinov2.lvd142m --img-size 392 --batch-size 16 --lr 3e-5 --epochs 3 --llrd 0.75 --clip 1.0 --gentle --no-test --open-licenses --init-from focal_dino224_open --name focal_dino_open",
   "python scripts/13_calibrate_focal.py --name focal_dino_open",
   "python scripts/21_compare_open_model.py",
-  "python demo/app.py"
+  "python demo/app.py",
+  "python scripts/22_publish_hf.py --check 500 --upload   (after: hf auth login)"
  ],
  "example_prediction": "photo1.jpg<br/>&nbsp;&nbsp;type: portrait 91%, other 5%, mix 3%, landscape 1%<br/>&nbsp;&nbsp;focal: ~188mm (35mm-equivalent), 80% range 128-249mm (moderately sure: photos like this are typically 14% off)<br/>&nbsp;&nbsp;ranges: Telephoto (135-299mm) 91%, Short tele 8%, Super-tele 1%<br/>The camera says 200mm, so the guess is about 6% short and inside the range.",
  "guide_examples": {
